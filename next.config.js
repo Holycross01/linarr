@@ -12,6 +12,9 @@ const nextConfig = {
       },
     ],
   },
+   env: {
+    LINAR_YOUTUBE: process.env.LINAR_API_KEY,
+  },
 };
 
 module.exports = nextConfig;
