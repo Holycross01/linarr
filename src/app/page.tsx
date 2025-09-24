@@ -9,7 +9,8 @@ import Hero from "@/components/Hero";
 import Pricing from "@/components/Pricing";
 import Testimonials from "@/components/Testimonials";
 import Video from "@/components/Video";
-import YouTubeSlideShow from "@/components/YouTubeSlideShow/YouTubeSlideShow";
+// import YouTubeSlideShow from "@/components/YouTubeSlideShow/YouTubeSlideShow";
+import YouTubeSlideShowClient from "@/components/YouTubeSlideShow/YouTubeSlideShowClient";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function Home() {
     <>
       <ScrollUp />
       <div className="mt-[6rem]">
-        <YouTubeSlideShow />
+        <YouTubeSlideShowClient />
       </div>
       <Hero />
       <Features />
