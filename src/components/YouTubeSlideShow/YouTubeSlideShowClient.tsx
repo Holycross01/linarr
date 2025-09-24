@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface VideoItem {
@@ -10,12 +10,53 @@ interface VideoItem {
   thumbnail: string;
 }
 
-export default function YouTubeSlideShowClient({ videos }: { videos: VideoItem[] }) {
+export default function YouTubeSlideShowClient() {
+  const [videos, setVideos] = useState<VideoItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // guard: if no videos, render nothing or a placeholder
-  if (!videos || videos.length === 0) {
-    return <div className="w-full h-[500px] bg-black flex items-center justify-center text-white">No videos available</div>;
+  useEffect(() => {
+    async function fetchPlaylist() {
+      try {
+        const playlistId = "PL1Vp4zNVZRKxAva1v8r6uw6qPtWeOqc8q";
+        const apiKey = process.env.LINAR_YOUTUBE; // MUST start with NEXT_PUBLIC_
+
+        const res = await fetch(
+          `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${playlistId}&key=${apiKey}`
+        );
+        const data = await res.json();
+
+        if (!data.items) {
+          console.error("No items in playlist", data);
+          return;
+        }
+
+        const items: VideoItem[] = data.items.map((item: any) => ({
+          id: item.snippet?.resourceId?.videoId ?? "",
+          title: item.snippet?.title ?? "",
+          description: item.snippet?.description ?? "",
+          thumbnail:
+            item.snippet?.thumbnails?.maxres?.url ||
+            item.snippet?.thumbnails?.high?.url ||
+            item.snippet?.thumbnails?.default?.url ||
+            "",
+        }));
+
+        setVideos(items.filter((v) => v.id));
+      } catch (err) {
+        console.error("Error fetching playlist:", err);
+      }
+    }
+
+    fetchPlaylist();
+  }, []);
+
+  // guard
+  if (videos.length === 0) {
+    return (
+       <div className="w-full h-[500px] bg-black flex items-center justify-center text-white">
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-t-transparent border-white"></div>
+      </div>
+    );
   }
 
   const prevSlide = () =>
@@ -55,7 +96,6 @@ export default function YouTubeSlideShowClient({ videos }: { videos: VideoItem[]
               allowFullScreen
             ></iframe>
 
-            {/* Description overlay */}
             <div className="absolute bottom-0 left-0 right-0 bg-black/60 backdrop-blur-sm px-6 py-4">
               <h3 className="text-white text-lg font-bold leading-snug">
                 {videos[currentIndex].title}
@@ -96,7 +136,7 @@ export default function YouTubeSlideShowClient({ videos }: { videos: VideoItem[]
         <ChevronRight size={24} />
       </button>
 
-      {/* Slide toggles (pills) */}
+      {/* Slide toggles */}
       <div className="absolute bottom-2 w-full flex justify-center gap-2 z-20">
         {videos.map((_, i) => (
           <button
