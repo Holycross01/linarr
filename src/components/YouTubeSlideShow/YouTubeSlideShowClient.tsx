@@ -18,7 +18,7 @@ export default function YouTubeSlideShowClient() {
     async function fetchPlaylist() {
       try {
         const playlistId = "PL1Vp4zNVZRKxAva1v8r6uw6qPtWeOqc8q";
-        const apiKey = process.env.LINAR_YOUTUBE; // MUST start with NEXT_PUBLIC_
+        const apiKey = process.env.NEXT_PUBLIC_LINAR_YOUTUBE; // MUST start with NEXT_PUBLIC_
 
         const res = await fetch(
           `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${playlistId}&key=${apiKey}`

@@ -13,7 +13,7 @@ const nextConfig = {
     ],
   },
    env: {
-    LINAR_YOUTUBE: process.env.LINAR_API_KEY,
+    NEXT_PUBLIC_LINAR_YOUTUBE: process.env.NEXT_PUBLIC_LINAR_API_KEY,
   },
 };
 
