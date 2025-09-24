@@ -12,9 +12,9 @@ const nextConfig = {
       },
     ],
   },
-   env: {
-    NEXT_PUBLIC_LINAR_YOUTUBE: process.env.NEXT_PUBLIC_LINAR_API_KEY,
-  },
+  //  env: {
+  //   NEXT_PUBLIC_LINAR_YOUTUBE: process.env.NEXT_PUBLIC_LINAR_YOUTUBE,
+  // },
 };
 
 module.exports = nextConfig;
