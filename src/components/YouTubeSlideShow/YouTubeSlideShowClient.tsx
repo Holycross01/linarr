@@ -53,8 +53,8 @@ export default function YouTubeSlideShowClient() {
   // guard
   if (videos.length === 0) {
     return (
-      <div className="w-full h-[500px] bg-black flex items-center justify-center text-white">
-        Loading videos...
+       <div className="w-full h-[500px] bg-black flex items-center justify-center text-white">
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-t-transparent border-white"></div>
       </div>
     );
   }
