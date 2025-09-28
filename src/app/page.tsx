@@ -9,11 +9,13 @@ import Hero from "@/components/Hero";
 import Pricing from "@/components/Pricing";
 import Testimonials from "@/components/Testimonials";
 import Video from "@/components/Video";
+// import YouTubeSlideShow from "@/components/YouTubeSlideShow/YouTubeSlideShow";
+import YouTubeSlideShowClient from "@/components/YouTubeSlideShow/YouTubeSlideShowClient";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free Next.js Template for Startup and SaaS",
-  description: "This is Home for Startup Nextjs Template",
+  title: "Linar-Studios",
+  description: "",
   // other metadata
 };
 
@@ -21,6 +23,9 @@ export default function Home() {
   return (
     <>
       <ScrollUp />
+      <div className="mt-[6rem]">
+        <YouTubeSlideShowClient />
+      </div>
       <Hero />
       <Features />
       <Video />
