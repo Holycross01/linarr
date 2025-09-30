@@ -30,7 +30,7 @@ layer(base);
   --color-secondary-emerald: #2A9D8F; /* emerald green */
 
   /* Accent (CTAs) */
-  --color-accent: #F4A261; /* bright orange */
+  --color-accent: #d97706; /* bright orange / amber-600 */
 
   /* Body / text */
   --color-body-color: #0D0D0D; /* main text in rich black */
