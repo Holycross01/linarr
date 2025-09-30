@@ -13,20 +13,26 @@ const menuData: Menu[] = [
     path: "/about",
     newTab: false,
   },
-  {
+   {
     id: 3,
+    title: "Services",
+    path: "/services",
+    newTab: false,
+  },
+  {
+    id: 4,
     title: "Blog",
     path: "/blog",
     newTab: false,
   },
     {
-    id: 4,
+    id: 5,
     title: "Watch Now",
     path: "/watch-now",
     newTab: false,
   },
   {
-    id: 5,
+    id: 6,
     title: "Contact Us",
     path: "/contact",
     newTab: false,
