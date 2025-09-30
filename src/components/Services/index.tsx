@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, easeOut } from "framer-motion";
-import { Mail, Phone, MessageCircle, Instagram, Facebook, Youtube } from "lucide-react";
+import { Instagram, Facebook, Youtube } from "lucide-react";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
