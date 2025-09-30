@@ -1,70 +1,107 @@
-import Image from "next/image";
-import SectionTitle from "../Common/SectionTitle";
+"use client";
 
-const checkIcon = (
-  <svg width="16" height="13" viewBox="0 0 16 13" className="fill-current">
-    <path d="M5.8535 12.6631C5.65824 12.8584 5.34166 12.8584 5.1464 12.6631L0.678505 8.1952C0.483242 7.99994 0.483242 7.68336 0.678505 7.4881L2.32921 5.83739C2.52467 5.64193 2.84166 5.64216 3.03684 5.83791L5.14622 7.95354C5.34147 8.14936 5.65859 8.14952 5.85403 7.95388L13.3797 0.420561C13.575 0.22513 13.8917 0.225051 14.087 0.420383L15.7381 2.07143C15.9333 2.26669 15.9333 2.58327 15.7381 2.77854L5.8535 12.6631Z" />
-  </svg>
-);
+import { CheckCircle, Globe2, Sparkles } from "lucide-react";
+import { motion, easeOut } from "framer-motion";
+
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.3, duration: 0.8, ease: easeOut },
+  }),
+};
 
 const AboutSectionOne = () => {
-  const List = ({ text }) => (
-    <p className="text-body-color mb-5 flex items-center text-lg font-medium">
-      <span className="bg-primary/10 text-primary mr-4 flex h-[30px] w-[30px] items-center justify-center rounded-md">
-        {checkIcon}
-      </span>
-      {text}
-    </p>
-  );
-
   return (
-    <section id="about" className="pt-16 md:pt-20 lg:pt-28">
+    <section id="about" className="pt-16 md:pt-20 lg:pt-28 ">
       <div className="container">
-        <div className="border-b border-body-color/[.15] pb-16 dark:border-white/[.15] md:pb-20 lg:pb-28">
-          <div className="-mx-4 flex flex-wrap items-center">
-            <div className="w-full px-4 lg:w-1/2">
-              <SectionTitle
-                title="Crafted for Startup, SaaS and Business Sites."
-                paragraph="The main ‘thrust’ is to focus on educating attendees on how to best protect highly vulnerable business applications with interactive panel discussions and roundtables."
-                mb="44px"
-              />
+        {/* Title */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ once: true }}
+          className="mx-auto mb-12 max-w-[600px] text-center"
+        >
+          <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
+            Why Choose Us?
+          </h2>
+          <p className="text-lg text-gray-600 dark:text-gray-300">
+            At Linar Studios, we combine{" "}
+            <em>authentic African storytelling</em> with{" "}
+            <em>world-class creativity</em> and a <em>global outlook</em>.
+          </p>
+        </motion.div>
 
-              <div
-                className="mb-12 max-w-[570px] lg:mb-0"
-                data-wow-delay=".15s"
+        {/* 3 Column Grid */}
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              title: "Authentic",
+              text: "Rooted in African culture, relatable to all. African storytelling delivered at global standards.",
+              Icon: CheckCircle,
+            },
+            {
+              title: "Creative",
+              text: "Bold storytelling with a unique African voice, blending comedy, drama, and culture.",
+              Icon: Sparkles,
+            },
+            {
+              title: "Global",
+              text: "World-class quality with an African heart. Stories that entertain, educate, and inspire pride.",
+              Icon: Globe2,
+            },
+          ].map((item, i) => (
+            <motion.div
+              key={item.title}
+              custom={i}
+              variants={cardVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="rounded-lg bg-[var(--color-primary)] p-6 text-center shadow-md"
+            >
+              <div className="mb-4 flex items-center justify-center">
+                <item.Icon className="h-10 w-10 text-white" />
+              </div>
+              <h3 className="mb-3 text-xl font-semibold text-white">
+                {item.title}
+              </h3>
+              <p className="text-white/90">{item.text}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Extra qualities listed below grid */}
+        <div className="mt-16 pb-12">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 text-left">
+            {[
+              { label: "Entertaining", text: "Engaging dramas & hilarious comedies." },
+              { label: "Resourced", text: "Advanced infrastructure for scalable projects." },
+              { label: "Innovation", text: "State-of-the-art 3D production." },
+              { label: "Scale", text: "Episodic shows, feature films, pan-African reach." },
+              { label: "Impact", text: "Content that inspires pride globally." },
+            ].map((item, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                viewport={{ once: true }}
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="flex items-start space-x-3 rounded-lg p-4 transition-colors duration-300 hover:bg-[var(--color-primary)] hover:shadow-md"
               >
-                <div className="mx-[-12px] flex flex-wrap">
-                  <div className="w-full px-3 sm:w-1/2 lg:w-full xl:w-1/2">
-                    <List text="Premium quality" />
-                    <List text="Tailwind CSS" />
-                    <List text="Use for lifetime" />
-                  </div>
-
-                  <div className="w-full px-3 sm:w-1/2 lg:w-full xl:w-1/2">
-                    <List text="Next.js" />
-                    <List text="Rich documentation" />
-                    <List text="Developer friendly" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="w-full px-4 lg:w-1/2">
-              <div className="relative mx-auto aspect-25/24 max-w-[500px] lg:mr-0">
-                <Image
-                  src="/images/about/about-image.svg"
-                  alt="about-image"
-                  fill
-                  className="mx-auto max-w-full drop-shadow-three dark:hidden dark:drop-shadow-none lg:mr-0"
-                />
-                <Image
-                  src="/images/about/about-image-dark.svg"
-                  alt="about-image"
-                  fill
-                  className="mx-auto hidden max-w-full drop-shadow-three dark:block dark:drop-shadow-none lg:mr-0"
-                />
-              </div>
-            </div>
+                <CheckCircle className="h-6 w-6 text-[var(--color-accent)] shrink-0 mt-1" />
+                <p className="text-gray-700 dark:text-gray-300">
+                  <strong>{item.label}:</strong> {item.text}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

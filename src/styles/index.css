@@ -14,21 +14,33 @@ layer(base);
   --breakpoint-xl: 1200px;
   --breakpoint-2xl: 1400px;
 
+  /* Base colors */
   --color-current: currentColor;
   --color-transparent: transparent;
-  --color-white: #caac0c;
-  --color-black: #000;
-  --color-dark: #000;
-  --color-primary: #000;
-  --color-yellow: #fbb040;
-  --color-bg-color-dark: #000;
+  --color-white: #FAFAFA; /* off-white background */
+  --color-black: #0D0D0D; /* rich black */
+  --color-dark: #0D0D0D;
 
-  --color-body-color: white;
-  --color-body-color-dark: #959cb1;
+  /* Primary Palette */
+  --color-primary: #D4AF37; /* deep gold */
+  --color-primary-dark: #0D0D0D; /* rich black as dark primary */
 
-  --color-stroke-stroke: #e3e8ef;
+  /* Secondary Palette */
+  --color-secondary-terra: #E76F51; /* warm terracotta */
+  --color-secondary-emerald: #2A9D8F; /* emerald green */
+
+  /* Accent (CTAs) */
+  --color-accent: #d97706; /* bright orange / amber-600 */
+
+  /* Body / text */
+  --color-body-color: #0D0D0D; /* main text in rich black */
+  --color-body-color-dark: #FAFAFA; /* light mode contrast */
+
+  /* Strokes / borders */
+  --color-stroke-stroke: #E3E8EF;
   --color-stroke-dark: #353943;
 
+  /* Grayscale neutrals */
   --color-gray-50: #f9fafb;
   --color-gray-100: #f3f4f6;
   --color-gray-200: #e5e7eb;
@@ -40,23 +52,28 @@ layer(base);
   --color-gray-800: #1f2937;
   --color-gray-900: #111827;
   --color-gray-950: #030712;
-  --color-gray-dark: #000;
-  --color-gray-light: #f0f2f9;
+  --color-gray-dark: #0D0D0D;
+  --color-gray-light: #FAFAFA;
 
-  --shadow-sign-up: 0px 5px 10px rgba(4, 10, 34, 0.2);
-  --shadow-one: 0px 2px 3px rgba(7, 7, 77, 0.05);
-  --shadow-two: 0px 5px 10px rgba(6, 8, 15, 0.1);
-  --shadow-three: 0px 5px 15px rgba(6, 8, 15, 0.05);
+  /* Shadows */
+  --shadow-sign-up: 0px 5px 10px rgba(13, 13, 13, 0.2);
+  --shadow-one: 0px 2px 3px rgba(13, 13, 13, 0.05);
+  --shadow-two: 0px 5px 10px rgba(13, 13, 13, 0.1);
+  --shadow-three: 0px 5px 15px rgba(13, 13, 13, 0.05);
   --shadow-sticky: inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
   --shadow-sticky-dark: inset 0 -1px 0 0 rgba(255, 255, 255, 0.1);
-  --shadow-feature-2: 0px 10px 40px rgba(48, 86, 211, 0.12);
-  --shadow-submit: 0px 5px 20px rgba(4, 10, 34, 0.1);
-  --shadow-submit-dark: 0px 5px 20px rgba(4, 10, 34, 0.1);
-  --shadow-btn: 0px 1px 2px rgba(4, 10, 34, 0.15);
+  --shadow-feature-2: 0px 10px 40px rgba(228, 170, 55, 0.12); /* golden glow */
+  --shadow-submit: 0px 5px 20px rgba(13, 13, 13, 0.1);
+  --shadow-submit-dark: 0px 5px 20px rgba(13, 13, 13, 0.1);
+  --shadow-btn: 0px 1px 2px rgba(13, 13, 13, 0.15);
   --shadow-btn-hover: 0px 1px 2px rgba(0, 0, 0, 0.15);
   --shadow-btn-light: 0px 1px 2px rgba(0, 0, 0, 0.1);
 
-  --drop-shadow-three: 0px 5px 15px rgba(6, 8, 15, 0.05);
+  /* Drop Shadows */
+  --drop-shadow-three: 0px 5px 15px rgba(13, 13, 13, 0.05);
+
+  /* Optional background pattern placeholder */
+  --background-pattern: url('/assets/patterns/african-geo.svg'); 
 }
 
 @utility container {

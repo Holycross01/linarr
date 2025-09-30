@@ -1,69 +1,143 @@
 "use client";
 
-import VideoModal from "@/components/video-modal";
-import Image from "next/image";
-import { useState } from "react";
-import SectionTitle from "../Common/SectionTitle";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { easeOut } from "framer-motion"; // ✅ Import easing function
 
 export default function Video() {
-  const [isOpen, setOpen] = useState(false);
+  // Variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.3 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: easeOut }, // ✅ fixed
+    },
+  };
+
+  const videoVariants = {
+    hidden: { opacity: 0, scale: 0.9 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: { duration: 0.9, ease: easeOut }, // ✅ fixed
+    },
+  };
 
   return (
-    <>
-      <section className="relative z-10 py-16 md:py-20 lg:py-28">
-        <div className="container">
-          <SectionTitle
-            title="We are ready to help"
-            paragraph="There are many variations of passages of Lorem Ipsum available but the majority have suffered alteration in some form."
-            center
-            mb="80px"
-          />
-        </div>
-        <div className="relative overflow-hidden">
-          <div className="-mx-4 flex flex-wrap">
-            <div className="w-full px-4">
-              <div className="mx-auto max-w-[770px] overflow-hidden rounded-md">
-                <div className="relative aspect-77/40 items-center justify-center">
-                  <Image
-                    src="/images/video/image.png"
-                    alt="video image"
-                    className="object-cover"
-                    fill
-                  />
-                  <div className="absolute top-0 right-0 flex h-full w-full items-center justify-center">
-                    <button
-                      aria-label="video play button"
-                      onClick={() => setOpen(true)}
-                      className="text-primary flex h-[70px] w-[70px] items-center justify-center rounded-full bg-white/75 transition hover:bg-white"
-                    >
-                      <svg
-                        width="16"
-                        height="18"
-                        viewBox="0 0 16 18"
-                        className="fill-current"
-                      >
-                        <path d="M15.5 8.13397C16.1667 8.51888 16.1667 9.48112 15.5 9.86602L2 17.6603C1.33333 18.0452 0.499999 17.564 0.499999 16.7942L0.5 1.20577C0.5 0.43597 1.33333 -0.0451549 2 0.339745L15.5 8.13397Z" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+    <section className="relative z-10 py-16 md:py-20 lg:py-28">
+      <div className="container">
+        {/* Text Section */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false }}
+          className="mx-auto max-w-[700px] text-center mb-12"
+        >
+          <motion.h2
+            variants={itemVariants}
+            className="mb-6 text-3xl font-bold leading-snug text-black dark:text-white sm:text-4xl lg:text-[2.5rem]"
+          >
+            Featured Work / Latest Episodes
+          </motion.h2>
 
-          <div className="absolute right-0 bottom-0 left-0 z-[-1] h-full w-full bg-[url(/images/video/shape.svg)] bg-cover bg-center bg-no-repeat">
-            {/* <div className="absolute bottom-0 left-0 right-0 z-[-1] "> */}
-            {/* <img src="/images/video/shape.svg" alt="shape" className="w-full" /> */}
-          </div>
-        </div>
-      </section>
+          <motion.p
+            variants={itemVariants}
+            className="mt-4 text-base text-body-color dark:text-body-color-dark sm:text-lg"
+          >
+            <span className="font-semibold">
+              Dive into our world of 3D animation – from our polished studio
+              showreel to original stories from Linarnimation TV.
+            </span>
+          </motion.p>
+        </motion.div>
 
-      <VideoModal
-        isOpen={isOpen}
-        onClose={() => setOpen(false)}
-        channel="youtube"
-        videoId="L61p2uyiMSo"
-      />
-    </>
+        {/* Video Grid */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false }}
+          className="-mx-4 flex flex-wrap"
+        >
+          {/* Left: Showreel */}
+          <motion.div
+            variants={itemVariants}
+            className="w-full px-4 lg:w-1/2 mb-10 lg:mb-0"
+          >
+            <motion.div
+              variants={videoVariants}
+              className="relative aspect-video w-full overflow-hidden rounded-lg shadow-lg"
+            >
+              <iframe
+                className="absolute top-0 left-0 h-full w-full"
+                src="https://www.youtube.com/embed/NaKmcIIiyWk"
+                title="Linar Studios Showreel"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </motion.div>
+            <p className="mt-4 text-base text-body-color dark:text-body-color-dark">
+              <span className="font-semibold">Our Showreel</span> – A glimpse of
+              our finest animation work, showcasing storytelling rooted in
+              African culture.
+            </p>
+          </motion.div>
+
+          {/* Right: Linarnimation TV Video */}
+          <motion.div
+            variants={itemVariants}
+            className="w-full px-4 lg:w-1/2"
+          >
+            <motion.div
+              variants={videoVariants}
+              className="relative aspect-video w-full overflow-hidden rounded-lg shadow-lg"
+            >
+              <iframe
+                className="absolute top-0 left-0 h-full w-full"
+                src="https://www.youtube.com/embed/SD1tk-0F4FA?list=PL1Vp4zNVZRKwh-VlvfgQfV4y5eqp5FOUP"
+                title="Linarnimation TV Episode"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </motion.div>
+            <p className="mt-4 text-base text-body-color dark:text-body-color-dark">
+              <span className="font-semibold">Linarnimation TV</span> – Step
+              into our world of original series and animated shorts from our
+              flagship platform for African stories.
+            </p>
+          </motion.div>
+        </motion.div>
+
+        {/* CTA */}
+        <motion.div
+          variants={itemVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false }}
+          className="mt-12 text-center"
+        >
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Link
+              href="/watch-now"
+              className="inline-block rounded-md bg-[var(--color-accent)] px-8 py-4 text-base font-semibold text-white shadow-md transition duration-300 ease-in-out hover:opacity-90"
+            >
+              See More on Watch Page →
+            </Link>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
   );
-};
+}
