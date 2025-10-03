@@ -5,8 +5,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggler from "./ThemeToggler";
 import menuData from "./menuData";
+import { useTheme } from "next-themes";
 
 const Header = () => {
+
+   const [mounted, setMounted] = useState(false);
+   const { theme } = useTheme();
+        
+     
+        
   // Navbar toggle
   const [navbarOpen, setNavbarOpen] = useState(false);
   const navbarToggleHandler = () => {
@@ -38,44 +45,71 @@ const Header = () => {
 
   const usePathName = usePathname();
 
+   // Ensure theme is known before rendering UI
+        useEffect(() => {
+          setMounted(true);
+        }, []);
+      
+   if (!mounted) {
+    return (
+       <header className="header top-0 left-0 z-40 flex w-full items-center relative bg-gray-100 dark:bg-gray-800 animate-pulse h-[120px]">
+      <div className="container">
+        <div className="relative -mx-4 flex items-center justify-between h-[120px]">
+          {/* Logo skeleton */}
+          <div className="max-w-full px-4 xl:mr-12">
+            <div className="h-[80px] w-[200px] bg-gray-300 dark:bg-gray-700 rounded"></div>
+          </div>
+
+          {/* Nav + Controls skeleton */}
+          <div className="flex w-full items-center justify-end px-4">
+            <nav className="hidden lg:flex lg:items-center lg:space-x-8">
+              <div className="h-5 w-16 bg-gray-300 dark:bg-gray-700 rounded"></div>
+              <div className="h-5 w-20 bg-gray-300 dark:bg-gray-700 rounded"></div>
+              <div className="h-5 w-14 bg-gray-300 dark:bg-gray-700 rounded"></div>
+              <div className="h-5 w-24 bg-gray-300 dark:bg-gray-700 rounded"></div>
+            </nav>
+            <div className="ml-6 h-8 w-8 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    );
+  }
+
   return (
     <>
      <header
-  className={`header top-0 left-0 z-40 flex w-full items-center ${
-    sticky
-      ? "dark:bg-gray-dark dark:shadow-sticky-dark shadow-sticky fixed z-9999 bg-white/80 backdrop-blur-xs transition"
-      : "absolute bg-transparent"
-  }`}
->
+      className={`header top-0 left-0 z-40 flex w-full items-center ${
+      sticky
+        ? "dark:bg-gray-dark dark:shadow-sticky-dark shadow-sticky fixed z-9999 bg-white/80 backdrop-blur-xs transition"
+        : "relative bg-transparent"
+        } ${theme === 'light' && '!bg-[var(--color-custom-cream)]' 
+      }`}
+    >
   <div className="container">
-    <div className="relative -mx-4 flex items-center justify-between">
-      {/* Logo */}
-      <div className="w-48 max-w-full px-4 xl:mr-12">
-        <Link
-          href="/"
-          className={`header-logo block ${
-            sticky ? "py-3 lg:py-2" : "py-0"
-          }`}
-        >
-         <Image
-          src="/images/logo/logo-2.png"
-          alt="linar-studio-logo"
-          width={200}
-          height={80}
-          priority
-          className="h-10 w-auto lg:h-14 xl:h-16 dark:hidden"
+    <div className="relative -mx-4 flex items-center justify-between  py-3 lg:py-4 ">
+       {/* Logo */}
+      <div className="max-w-full px-4 xl:mr-12">
+        <Link href="/" className="header-logo block">
+          <Image
+            src="/images/logo/logo-2.png"
+            alt="linar-studio-logo"
+             width={250}
+              height={100}
+            priority
+            className="h-[80px] w-auto md:h-[100px] dark:hidden"
           />
-        <Image
-          src="/images/logo/logo.png"
-          alt="linar-studio-logo"
-          width={200}
-          height={80}
-          priority
-          className="hidden h-10 w-auto lg:h-14 xl:h-16 dark:block"
-        />
-
+          <Image
+            src="/images/logo/logo.png"
+            alt="linar-studio-logo"
+            width={250}
+              height={100}
+            priority
+            className="hidden h-[80px] w-auto md:h-[100px] dark:block"
+          />
         </Link>
       </div>
+
 
       {/* Nav + Controls */}
       <div className="flex w-full items-center justify-end px-4">

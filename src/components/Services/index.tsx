@@ -47,11 +47,11 @@ const services = [
 
 const ServicesPageComp = () => {
   return (
-    <section id="services" className="pt-16 md:pt-20 lg:pt-28">
+    <section id="services" className="pt-16 md:pt-20 lg:pt-28 ]">
       <div className="container space-y-20">
         
         {/* Hero Banner */}
-        <div className="relative bg-[url('https://source.unsplash.com/1600x900/?africa,animation')] bg-cover bg-center rounded-xl py-20 text-center text-white">
+        <div className="relative bg-[url('/images/serv-cat-back.jpg')] bg-cover bg-center rounded-xl py-20 text-center text-white">
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -73,7 +73,7 @@ const ServicesPageComp = () => {
             services are built to entertain, inspire, and deliver impact.
           </motion.p>
           <img
-            src="https://source.unsplash.com/600x400/?3d,character"
+            src="/images/serv-cat.jpg"
             alt="Character in action"
             className="mx-auto mt-10 rounded-lg shadow-lg"
           />
@@ -102,16 +102,16 @@ const ServicesPageComp = () => {
         </div>
 
         {/* Extra Services Image */}
-        <div className="text-center">
+        <div className="text-center my-[1rem]">
           <img
-            src="https://source.unsplash.com/1200x600/?african,creative"
+            src="/images/SERVICES.png"
             alt="More Services"
             className="rounded-lg shadow-lg mx-auto"
           />
         </div>
 
         {/* CTA Section */}
-        <div className="relative bg-amber-600 text-white rounded-xl py-16 px-8 text-center">
+        <div className="relative bg-amber-600 text-white rounded-xl py-16 px-8 text-center mb-[1rem]">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             Looking to bring your story to life? Let’s create magic together.
           </h2>

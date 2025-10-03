@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <footer className="relative z-10 pt-16 md:pt-20 lg:pt-24">
+    <footer className="relative z-10 pt-16 md:pt-20 lg:pt-24 bg-[var(--color-secondary-emerald)] ">
       <div className="container">
         <div className="-mx-4 flex flex-wrap">
           {/* Logo + Tagline */}
@@ -14,18 +14,18 @@ const Footer = () => {
                 <Image
                   src="/images/logo/logo-2.png"
                   alt="linar-studio-logo"
-                  width={200}
-                  height={80}
+                  width={250}
+                  height={100}
                   priority
-                  className="h-10 w-auto lg:h-14 xl:h-16 dark:hidden"
+                  className="h-[80px] w-auto md:h-[100px] dark:hidden"
                 />
                 <Image
                   src="/images/logo/logo.png"
                   alt="linar-studio-logo"
-                  width={200}
-                  height={80}
+                  width={250}
+                  height={100}
                   priority
-                  className="hidden h-10 w-auto lg:h-14 xl:h-16 dark:block"
+                  className="hidden h-[80px] w-auto md:h-[100px] dark:block"
                 />
               </Link>
               <p className="text-lg font-medium text-gray-700 dark:text-gray-300">

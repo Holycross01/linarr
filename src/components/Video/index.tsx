@@ -3,8 +3,16 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { easeOut } from "framer-motion"; // ✅ Import easing function
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 export default function Video() {
+   const [mounted, setMounted] = useState(false);
+   const { theme } = useTheme();
+  
+  
+  
+   
   // Variants
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -32,112 +40,135 @@ export default function Video() {
     },
   };
 
+
+   // Ensure theme is known before rendering UI
+    useEffect(() => {
+      setMounted(true);
+    }, []);
+  
+    if (!mounted) {
+      // Render a fallback (SSR-safe, same both sides)
+      return (
+        <section id="features" className="py-16 md:py-20 lg:py-28">
+          <div className="container">Loading...</div>
+        </section>
+      );
+    }
+
+
+
   return (
-    <section className="relative z-10 py-16 md:py-20 lg:py-28">
-      <div className="container">
-        {/* Text Section */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false }}
-          className="mx-auto max-w-[700px] text-center mb-12"
+  <section
+  className={`${theme === 'light' && '!bg-[var(--color-custom-cream)]'} relative z-10 py-16 md:py-20 lg:py-28`}
+>
+  <div className="container">
+    {/* Border wrapper with side margins */}
+    <div className={`border-t ${theme === 'light' ? '!border-[#D4AF37]' : '!border-[#f0f0f0]'}  dark:border-white/10`}>
+      {/* Text Section */}
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false }}
+        className="mx-auto max-w-[700px] text-center mb-12 pt-8"
+      >
+        <motion.h2
+          variants={itemVariants}
+          className="mb-6 text-3xl font-bold leading-snug text-black dark:text-white sm:text-4xl lg:text-[2.5rem]"
         >
-          <motion.h2
-            variants={itemVariants}
-            className="mb-6 text-3xl font-bold leading-snug text-black dark:text-white sm:text-4xl lg:text-[2.5rem]"
-          >
-            Featured Work / Latest Episodes
-          </motion.h2>
+          Featured Work / Latest Episodes
+        </motion.h2>
 
-          <motion.p
-            variants={itemVariants}
-            className="mt-4 text-base text-body-color dark:text-body-color-dark sm:text-lg"
-          >
-            <span className="font-semibold">
-              Dive into our world of 3D animation – from our polished studio
-              showreel to original stories from Linarnimation TV.
-            </span>
-          </motion.p>
-        </motion.div>
-
-        {/* Video Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false }}
-          className="-mx-4 flex flex-wrap"
+        <motion.p
+          variants={itemVariants}
+          className="mt-4 text-base text-body-color dark:text-body-color-dark sm:text-lg"
         >
-          {/* Left: Showreel */}
-          <motion.div
-            variants={itemVariants}
-            className="w-full px-4 lg:w-1/2 mb-10 lg:mb-0"
-          >
-            <motion.div
-              variants={videoVariants}
-              className="relative aspect-video w-full overflow-hidden rounded-lg shadow-lg"
-            >
-              <iframe
-                className="absolute top-0 left-0 h-full w-full"
-                src="https://www.youtube.com/embed/NaKmcIIiyWk"
-                title="Linar Studios Showreel"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </motion.div>
-            <p className="mt-4 text-base text-body-color dark:text-body-color-dark">
-              <span className="font-semibold">Our Showreel</span> – A glimpse of
-              our finest animation work, showcasing storytelling rooted in
-              African culture.
-            </p>
-          </motion.div>
+          <span className="font-semibold">
+            Dive into our world of 3D animation – from our polished studio
+            showreel to original stories from Linarnimation TV.
+          </span>
+        </motion.p>
+      </motion.div>
 
-          {/* Right: Linarnimation TV Video */}
-          <motion.div
-            variants={itemVariants}
-            className="w-full px-4 lg:w-1/2"
-          >
-            <motion.div
-              variants={videoVariants}
-              className="relative aspect-video w-full overflow-hidden rounded-lg shadow-lg"
-            >
-              <iframe
-                className="absolute top-0 left-0 h-full w-full"
-                src="https://www.youtube.com/embed/SD1tk-0F4FA?list=PL1Vp4zNVZRKwh-VlvfgQfV4y5eqp5FOUP"
-                title="Linarnimation TV Episode"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </motion.div>
-            <p className="mt-4 text-base text-body-color dark:text-body-color-dark">
-              <span className="font-semibold">Linarnimation TV</span> – Step
-              into our world of original series and animated shorts from our
-              flagship platform for African stories.
-            </p>
-          </motion.div>
-        </motion.div>
-
-        {/* CTA */}
+      {/* Video Grid */}
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false }}
+        className="-mx-4 flex flex-wrap"
+      >
+        {/* Left: Showreel */}
         <motion.div
           variants={itemVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false }}
-          className="mt-12 text-center"
+          className="w-full px-4 lg:w-1/2 mb-10 lg:mb-0"
         >
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link
-              href="/watch-now"
-              className="inline-block rounded-md bg-[var(--color-accent)] px-8 py-4 text-base font-semibold text-white shadow-md transition duration-300 ease-in-out hover:opacity-90"
-            >
-              See More on Watch Page →
-            </Link>
+          <motion.div
+            variants={videoVariants}
+            className="relative aspect-video w-full overflow-hidden rounded-lg shadow-lg"
+          >
+            <iframe
+              className="absolute top-0 left-0 h-full w-full"
+              src="https://www.youtube.com/embed/NaKmcIIiyWk"
+              title="Linar Studios Showreel"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
           </motion.div>
+          <p className="mt-4 text-base text-body-color dark:text-body-color-dark">
+            <span className="font-semibold">Our Showreel</span> – A glimpse of
+            our finest animation work, showcasing storytelling rooted in
+            African culture.
+          </p>
         </motion.div>
-      </div>
-    </section>
+
+        {/* Right: Linarnimation TV Video */}
+        <motion.div
+          variants={itemVariants}
+          className="w-full px-4 lg:w-1/2"
+        >
+          <motion.div
+            variants={videoVariants}
+            className="relative aspect-video w-full overflow-hidden rounded-lg shadow-lg"
+          >
+            <iframe
+              className="absolute top-0 left-0 h-full w-full"
+              src="https://www.youtube.com/embed/SD1tk-0F4FA?list=PL1Vp4zNVZRKwh-VlvfgQfV4y5eqp5FOUP"
+              title="Linarnimation TV Episode"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+          </motion.div>
+          <p className="mt-4 text-base text-body-color dark:text-body-color-dark">
+            <span className="font-semibold">Linarnimation TV</span> – Step
+            into our world of original series and animated shorts from our
+            flagship platform for African stories.
+          </p>
+        </motion.div>
+      </motion.div>
+
+      {/* CTA */}
+      <motion.div
+        variants={itemVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: false }}
+        className="mt-12 text-center"
+      >
+        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+          <Link
+            href="/watch-now"
+            className="inline-block rounded-md bg-[var(--color-accent)] px-8 py-4 text-base font-semibold text-white shadow-md transition duration-300 ease-in-out hover:opacity-90"
+          >
+            See More on Watch Page →
+          </Link>
+        </motion.div>
+      </motion.div>
+    </div>
+  </div>
+</section>
+
   );
 }
