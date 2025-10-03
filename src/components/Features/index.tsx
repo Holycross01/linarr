@@ -3,11 +3,32 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 const Features = () => {
+    const { theme } = useTheme();
+
+
+     const [mounted, setMounted] = useState(false);
+
+  // Ensure theme is known before rendering UI
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    // Render a fallback (SSR-safe, same both sides)
+    return (
+      <section id="features" className="py-16 md:py-20 lg:py-28">
+        <div className="container">Loading...</div>
+      </section>
+    );
+  }
+
   return (
     <>
-      <section id="features" className="py-16 md:py-20 lg:py-28">
+      <section id="features" className={`${theme === 'light' && '!bg-[var(--color-custom-cream)]'}  py-16 md:py-20 lg:py-28`}>
         <div className="container">
           <div className="-mx-4 flex flex-wrap items-center">
             {/* Left: Text */}
