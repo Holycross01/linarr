@@ -4,6 +4,7 @@ const nextConfig = {
     optimizeCss: false, // disables lightningcss
   },
   images: {
+    domains: ["picsum.photos", "i.pravatar.cc"],
     remotePatterns: [
       {
         protocol: "https",
