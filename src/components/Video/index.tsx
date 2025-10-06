@@ -63,7 +63,7 @@ export default function Video() {
 >
   <div className="container">
     {/* Border wrapper with side margins */}
-    <div className={`border-t ${theme === 'light' ? '!border-[#D4AF37]' : '!border-[#f0f0f0]'}  dark:border-white/10`}>
+    <div className={`border-t ${theme === 'light' ? '!border-[#D4AF37]' : '!border-[#f0f0f0]'}  dark:border-white/10 relative`}>
       {/* Text Section */}
       <motion.div
         variants={containerVariants}
@@ -166,6 +166,74 @@ export default function Video() {
           </Link>
         </motion.div>
       </motion.div>
+      {/* Decorative SVG (visible and positioned properly) */}
+      <div className="absolute bottom-0 left-0 z-0 opacity-60 pointer-events-none">
+        <svg
+          width="239"
+          height="601"
+          viewBox="0 0 239 601"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-[180px] sm:w-[220px] md:w-[260px]"
+        >
+          <rect
+            x="-184.451"
+            y="600.973"
+            width="196"
+            height="541.607"
+            rx="2"
+            transform="rotate(-128.7 -184.451 600.973)"
+            fill="url(#paint0_linear)"
+          />
+          <rect
+            x="-188.201"
+            y="385.272"
+            width="59.7544"
+            height="541.607"
+            rx="2"
+            transform="rotate(-128.7 -188.201 385.272)"
+            fill="url(#paint1_linear)"
+          />
+          <defs>
+            <linearGradient
+              id="paint0_linear"
+              x1="-90.1184"
+              y1="420.414"
+              x2="-90.1184"
+              y2="1131.65"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop
+                stopColor={theme === "light" ? "#D4AF37" : "#4A6CF7"}
+                stopOpacity="0.9"
+              />
+              <stop
+                offset="1"
+                stopColor={theme === "light" ? "#D4AF37" : "#4A6CF7"}
+                stopOpacity="0"
+              />
+            </linearGradient>
+            <linearGradient
+              id="paint1_linear"
+              x1="-159.441"
+              y1="204.714"
+              x2="-159.441"
+              y2="915.952"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop
+                stopColor={theme === "light" ? "#D4AF37" : "#4A6CF7"}
+                stopOpacity="0.9"
+              />
+              <stop
+                offset="1"
+                stopColor={theme === "light" ? "#D4AF37" : "#4A6CF7"}
+                stopOpacity="0"
+              />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
     </div>
   </div>
 </section>
