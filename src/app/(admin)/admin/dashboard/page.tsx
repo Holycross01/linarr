@@ -1,10 +1,8 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
 import { motion } from "framer-motion";
 import Link from "next/link";
-
 interface Blog {
   id: number;
   title: string;

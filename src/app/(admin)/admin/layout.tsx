@@ -12,11 +12,5 @@ export default function AdminRootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <html lang="en">
-      <body className="bg-gray-100 dark:bg-gray-900">
-        <AdminLayout>{children}</AdminLayout>
-      </body>
-    </html>
-  );
+  return <AdminLayout>{children}</AdminLayout>;
 }
