@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/Common/Breadcrumb";
 import { motion } from "framer-motion";
 import api from "@/lib/api";
 import Head from "next/head";
+import { Blog } from "@/types/blog";
 
 const BlogPage = () => {
   const [blogs, setBlogs] = useState<Blog[]>([]);

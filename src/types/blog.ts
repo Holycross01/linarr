@@ -6,7 +6,7 @@ export interface Author {
 }
 
 export interface Blog {
-  id: string;
+  id: string | number;
   title: string;
   author: Author; // <-- FIXED
   createdAt: string;
