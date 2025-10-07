@@ -1,11 +1,11 @@
-interface Author {
+export interface Author {
   id: string;
   username: string;
   profilePhoto?: string;
   role?: string;
 }
 
-interface Blog {
+export interface Blog {
   id: string;
   title: string;
   author: Author; // <-- FIXED
