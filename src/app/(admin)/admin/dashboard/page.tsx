@@ -60,16 +60,16 @@ const DashboardPage = () => {
                 key={blog.id}
                 className="border-b border-gray-200 hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-800"
               >
-                <td className="px-4 py-2 text-sm text-gray-900 dark:text-gray-100">
+                <td className="px-4 py-4 text-sm text-gray-900 dark:text-gray-100">
                   {blog.title}
                 </td>
-                <td className="px-4 py-2 text-sm text-gray-600 dark:text-gray-300">
+                <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">
                   {blog.author?.username}
                 </td>
-                <td className="px-4 py-2 text-sm text-gray-600 dark:text-gray-300">
+                <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">
                   {new Date(blog.createdAt).toLocaleDateString()}
                 </td>
-                <td className="px-4 py-2 text-sm">
+                <td className="px-4 py-4 text-left">
                   <Link
                     href={`/blog/${blog.id}`}
                     target="_blank"
