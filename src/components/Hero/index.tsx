@@ -40,8 +40,8 @@ const Hero = () => {
       id="home"
       className={`${theme === 'light' 
         ? '!bg-[var(--color-custom-cream)] text-black' 
-        : '!bg-white text-black'
-      } relative z-10 overflow-hidden min-h-[50vh] sm:min-h-[60vh] md:min-h-[70vh] flex items-center border-t  border-gray-200`}
+        : '!bg-[white] text-black'
+      } relative z-10 overflow-hidden min-h-[300px]  flex items-center border-t  border-gray-200`}
     >
       <div className="container">
         <div className="-mx-4 flex flex-wrap">

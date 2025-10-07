@@ -1,99 +1,212 @@
-import SingleBlog from "@/components/Blog/SingleBlog";
-import blogData from "@/components/Blog/blogData";
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import Breadcrumb from "@/components/Common/Breadcrumb";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { Metadata } from "next";
+export default function WatchNow() {
+  const [playlists, setPlaylists] = useState<any[]>([]);
+  const [shorts, setShorts] = useState<any[]>([]);
+  const [page, setPage] = useState(0);
+  const [shortsPage, setShortsPage] = useState(0);
 
-export const metadata: Metadata = {
-  title: "Watch Now",
-//   description: "This is Blog Page for Startup Nextjs Template",
-  // other metadata
-};
+  const apiKey = process.env.NEXT_PUBLIC_LINAR_YOUTUBE;
+  const channelId = "UCA_31b1CIuca8EIspslY4dw"; // Linar Studios Channel ID
+  const videosPerPage = 5;
+  const shortsPerPage = 6;
 
-const WatchNow = () => {
+  // ✅ Fetch playlists
+  async function fetchPlaylists() {
+    try {
+      const res = await fetch(
+        `https://www.googleapis.com/youtube/v3/playlists?part=snippet&maxResults=25&channelId=${channelId}&key=${apiKey}`
+      );
+      const data = await res.json();
+      setPlaylists(data.items || []);
+    } catch (err) {
+      console.error("Error fetching playlists:", err);
+    }
+  }
+
+  // ✅ Fetch Shorts (videos containing “shorts”)
+  async function fetchShorts() {
+    try {
+      const res = await fetch(
+        `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=${channelId}&maxResults=30&type=video&key=${apiKey}`
+      );
+      const data = await res.json();
+      const shortsData = data.items.filter((item: any) =>
+        item.snippet.title.toLowerCase().includes("shorts")
+      );
+      setShorts(shortsData);
+    } catch (err) {
+      console.error("Error fetching shorts:", err);
+    }
+  }
+
+  useEffect(() => {
+    fetchPlaylists();
+    fetchShorts();
+  }, []);
+
+  // ✅ Pagination logic
+  const paginatedPlaylists = playlists.slice(
+    page * videosPerPage,
+    (page + 1) * videosPerPage
+  );
+
+  const paginatedShorts = shorts.slice(
+    shortsPage * shortsPerPage,
+    (shortsPage + 1) * shortsPerPage
+  );
+
   return (
     <>
+      {/* Breadcrumb */}
       <Breadcrumb
-        pageName="Blog Grid"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. In varius eros eget sapien consectetur ultrices. Ut quis dapibus libero."
+        pageName="Watch Now"
+        description="Watch our latest videos and stay updated with our newest content."
       />
 
-      <section className="pt-[120px] pb-[120px]">
-        <div className="container">
-          <div className="-mx-4 flex flex-wrap justify-center">
-            {blogData.map((blog) => (
-              <div
-                key={blog.id}
-                className="w-full px-4 md:w-2/3 lg:w-1/2 xl:w-1/3"
-              >
-                <SingleBlog blog={blog} />
-              </div>
-            ))}
-          </div>
+      {/* Hero Banner */}
+      <section className="bg-[#D4AF37] text-white py-24 text-center">
+        <div className="container mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            Watch Linar Studios in Action
+          </h1>
+          <p className="text-lg md:text-xl max-w-3xl mx-auto">
+            Step into the vibrant world of Linarnimation TV. From hilarious cartoon
+            comedy capturing everyday African wahala, to family dramas that tug at
+            your heart, this is where Africa’s stories come alive in 3D.
+          </p>
+        </div>
+      </section>
 
-          <div className="-mx-4 flex flex-wrap" data-wow-delay=".15s">
-            <div className="w-full px-4">
-              <ul className="flex items-center justify-center pt-8">
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="bg-body-color/15 text-body-color hover:bg-primary flex h-9 min-w-[36px] items-center justify-center rounded-md px-4 text-sm transition hover:text-white"
-                  >
-                    Prev
-                  </a>
-                </li>
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="bg-body-color/15 text-body-color hover:bg-primary flex h-9 min-w-[36px] items-center justify-center rounded-md px-4 text-sm transition hover:text-white"
-                  >
-                    1
-                  </a>
-                </li>
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="bg-body-color/15 text-body-color hover:bg-primary flex h-9 min-w-[36px] items-center justify-center rounded-md px-4 text-sm transition hover:text-white"
-                  >
-                    2
-                  </a>
-                </li>
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="bg-body-color/15 text-body-color hover:bg-primary flex h-9 min-w-[36px] items-center justify-center rounded-md px-4 text-sm transition hover:text-white"
-                  >
-                    3
-                  </a>
-                </li>
-                <li className="mx-1">
-                  <span className="bg-body-color/15 text-body-color flex h-9 min-w-[36px] cursor-not-allowed items-center justify-center rounded-md px-4 text-sm">
-                    ...
-                  </span>
-                </li>
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="bg-body-color/15 text-body-color hover:bg-primary flex h-9 min-w-[36px] items-center justify-center rounded-md px-4 text-sm transition hover:text-white"
-                  >
-                    12
-                  </a>
-                </li>
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="bg-body-color/15 text-body-color hover:bg-primary flex h-9 min-w-[36px] items-center justify-center rounded-md px-4 text-sm transition hover:text-white"
-                  >
-                    Next
-                  </a>
-                </li>
-              </ul>
-            </div>
+      {/* Featured Animation */}
+      <section className="py-16 bg-gray-50 dark:bg-gray-900">
+        <div className="container mx-auto text-center">
+          <h2 className="text-2xl md:text-3xl font-bold mb-8">
+            Featured Animation of the Month
+          </h2>
+          <div className="w-full aspect-video max-w-5xl mx-auto rounded-lg overflow-hidden shadow-lg">
+            <iframe
+              className="w-full h-full"
+              src="https://www.youtube.com/embed/qSWrqCeTSCk"
+              title="Featured Animation"
+              allowFullScreen
+            ></iframe>
           </div>
         </div>
       </section>
+
+      {/* Playlists */}
+      <section className="py-16">
+        <div className="container mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
+            Playlists
+          </h2>
+
+          <div className="flex items-center justify-center gap-4 mb-8">
+            <button
+              onClick={() => setPage((prev) => Math.max(prev - 1, 0))}
+              className="p-3 bg-gray-200 rounded-full hover:bg-gray-300 transition"
+            >
+              <ChevronLeft />
+            </button>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 flex-1">
+              {paginatedPlaylists.map((playlist) => (
+                <motion.div
+                  key={playlist.id}
+                  whileHover={{ scale: 1.05 }}
+                  whileInView={{ opacity: [0, 1], y: [30, 0] }}
+                  transition={{ duration: 0.4 }}
+                  className="aspect-video rounded-lg overflow-hidden shadow-lg cursor-pointer"
+                >
+                  <iframe
+                    src={`https://www.youtube.com/embed?listType=playlist&list=${playlist.id}`}
+                    title={playlist.snippet.title}
+                    allowFullScreen
+                    className="w-full h-full"
+                  ></iframe>
+                </motion.div>
+              ))}
+            </div>
+
+            <button
+              onClick={() =>
+                setPage((prev) =>
+                  (prev + 1) * videosPerPage < playlists.length ? prev + 1 : prev
+                )
+              }
+              className="p-3 bg-gray-200 rounded-full hover:bg-gray-300 transition"
+            >
+              <ChevronRight />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Shorts */}
+      <section className="py-16 bg-gray-50 dark:bg-gray-900">
+        <div className="container mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
+            Shorts
+          </h2>
+
+          <div className="flex items-center justify-center gap-4 mb-8">
+            <button
+              onClick={() => setShortsPage((prev) => Math.max(prev - 1, 0))}
+              className="p-3 bg-gray-200 rounded-full hover:bg-gray-300 transition"
+            >
+              <ChevronLeft />
+            </button>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 flex-1">
+              {paginatedShorts.map((short) => (
+                <motion.div
+                  key={short.id.videoId}
+                  whileHover={{ scale: 1.08 }}
+                  whileInView={{ opacity: [0, 1], y: [20, 0] }}
+                  transition={{ duration: 0.3 }}
+                  className="rounded-lg overflow-hidden shadow-lg cursor-pointer aspect-[9/16]"
+                >
+                  <iframe
+                    src={`https://www.youtube.com/embed/${short.id.videoId}`}
+                    title={short.snippet.title}
+                    allowFullScreen
+                    className="w-full h-full"
+                  ></iframe>
+                </motion.div>
+              ))}
+            </div>
+
+            <button
+              onClick={() =>
+                setShortsPage((prev) =>
+                  (prev + 1) * shortsPerPage < shorts.length ? prev + 1 : prev
+                )
+              }
+              className="p-3 bg-gray-200 rounded-full hover:bg-gray-300 transition"
+            >
+              <ChevronRight />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50">
+        <a
+          href="https://www.youtube.com/@linarnimationtv"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-6 py-3 bg-red-600 text-white font-bold rounded-full shadow-lg hover:bg-red-700 transition"
+        >
+          Subscribe on YouTube
+        </a>
+      </section>
     </>
   );
-};
-
-export default WatchNow;
+}
