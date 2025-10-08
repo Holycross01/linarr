@@ -17,7 +17,7 @@ layer(base);
   /* Base colors */
   --color-current: currentColor;
   --color-transparent: transparent;
-  --color-white: #FAFAFA; /* off-white background */
+  --color-white: #FEFAE0; /* off-white background */
   --color-black: #0D0D0D; /* rich black */
   --color-dark: #0D0D0D;
 
@@ -28,13 +28,14 @@ layer(base);
   /* Secondary Palette */
   --color-secondary-terra: #E76F51; /* warm terracotta */
   --color-secondary-emerald: #2A9D8F; /* emerald green */
+  --color-custom-cream: #FEFAE0; /* emerald green */
 
   /* Accent (CTAs) */
   --color-accent: #d97706; /* bright orange / amber-600 */
 
   /* Body / text */
   --color-body-color: #0D0D0D; /* main text in rich black */
-  --color-body-color-dark: #FAFAFA; /* light mode contrast */
+  --color-body-color-dark: #FEFAE0; /* light mode contrast */
 
   /* Strokes / borders */
   --color-stroke-stroke: #E3E8EF;
@@ -53,7 +54,7 @@ layer(base);
   --color-gray-900: #111827;
   --color-gray-950: #030712;
   --color-gray-dark: #0D0D0D;
-  --color-gray-light: #FAFAFA;
+  --color-gray-light: #FEFAE0;
 
   /* Shadows */
   --shadow-sign-up: 0px 5px 10px rgba(13, 13, 13, 0.2);
@@ -149,4 +150,21 @@ layer(base);
   input[type="checkbox"]:checked ~ label span svg {
     @apply inline-flex;
   }
+}
+
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 12s ease-in-out infinite;
 }

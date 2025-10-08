@@ -2,9 +2,19 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import dynamic from "next/dynamic";
+
+const TypeAnimation = dynamic(
+  () => import("react-type-animation").then((mod) => mod.TypeAnimation),
+  { ssr: false }
+);
 
 interface VideoItem {
   id: string;
+
+
+
+  
   title: string;
   description: string;
   thumbnail: string;
@@ -18,7 +28,7 @@ export default function YouTubeSlideShowClient() {
 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const progressRef = useRef<NodeJS.Timeout | null>(null);
-  const SLIDE_DURATION = 10000; // 5s per slide
+  const SLIDE_DURATION = 10000; // 10s per slide
 
   // Fetch playlist
   useEffect(() => {
@@ -60,10 +70,8 @@ export default function YouTubeSlideShowClient() {
   // Auto slide + progress bar
   useEffect(() => {
     if (!isHovered && videos.length > 0) {
-      // Reset progress
       setProgress(0);
 
-      // Progress update every 100ms
       progressRef.current = setInterval(() => {
         setProgress((prev) => {
           if (prev >= 100) return 100;
@@ -71,7 +79,6 @@ export default function YouTubeSlideShowClient() {
         });
       }, 100);
 
-      // Slide change
       intervalRef.current = setInterval(() => {
         setCurrentIndex((prev) => (prev === videos.length - 1 ? 0 : prev + 1));
         setProgress(0);
@@ -101,102 +108,138 @@ export default function YouTubeSlideShowClient() {
   const nextIndex = (currentIndex + 1) % videos.length;
 
   return (
-    <div
-      className="relative w-full h-[500px] flex items-center justify-center bg-black overflow-hidden"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
+  <div
+  className="relative w-full min-h-[380px] flex flex-col items-center justify-center overflow-hidden py-8 px-6"
+  style={{
+    backgroundImage: `url(${videos[currentIndex]?.thumbnail})`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  }}
+  onMouseEnter={() => setIsHovered(true)}
+  onMouseLeave={() => setIsHovered(false)}
+>
+  {/* Full frosted backdrop */}
+  <div className="absolute inset-0 bg-black/40 backdrop-blur-2xl"></div>
+
+  {/* Inner glassy frame */}
+  <div className="relative z-10 w-full max-w-7xl flex flex-col items-center space-y-5 p-4 md:p-8">
+    {/* Video grid */}
+    <div className="relative grid grid-cols-1 md:grid-cols-3 gap-5 w-full">
       {/* Left preview */}
       {videos[prevIndex] && (
         <div
           onClick={prevSlide}
-          className="absolute left-0 top-0 bottom-0 w-1/4 hidden md:flex items-center justify-center cursor-pointer group transition"
+          className="hidden md:block cursor-pointer group transition-transform duration-300 hover:scale-105 overflow-hidden h-[280px]"
         >
           <img
             src={videos[prevIndex].thumbnail}
             alt={videos[prevIndex].title}
-            className="h-full w-full object-cover rounded-lg"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 rounded-lg transition"></div>
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition"></div>
         </div>
       )}
 
-      {/* Main video */}
-      <div className="w-full md:w-2/4 relative z-10">
-        {videos[currentIndex] && (
-          <>
-            <iframe
-              className="w-full h-[500px] rounded-lg"
-              src={`https://www.youtube.com/embed/${videos[currentIndex].id}?rel=0&autoplay=0`}
-              title={videos[currentIndex].title}
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            ></iframe>
+      {/* Main video (rectangular, taller, play button unobstructed) */}
+      {videos[currentIndex] && (
+        <div className="relative w-full h-[280px] overflow-hidden shadow-2xl border border-white/10">
+          <iframe
+            className="w-full h-full"
+            src={`https://www.youtube.com/embed/${videos[currentIndex].id}?rel=0&autoplay=0`}
+            title={videos[currentIndex].title}
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          ></iframe>
 
-            <div className="absolute bottom-0 left-0 right-0 bg-black/60 backdrop-blur-sm px-6 py-4">
-              <h3 className="text-white text-lg font-bold leading-snug">
-                {videos[currentIndex].title}
-              </h3>
-              <p className="text-gray-300 text-sm mt-1 line-clamp-2">
-                {videos[currentIndex].description}
-              </p>
+          {/* Shifted overlay info bar slightly lower */}
+          <div className="absolute bottom-[-4px] left-0 right-0 bg-black/60 backdrop-blur-md px-3 py-4 space-y-2 pointer-events-auto">
+            <h3 className="text-white text-sm md:text-base font-semibold leading-snug">
+              {videos[currentIndex].title}
+            </h3>
+            <p className="text-gray-300 text-xs md:text-sm line-clamp-1">
+              {videos[currentIndex].description}
+            </p>
+
+            {/* Slide toggles */}
+            <div className="flex justify-center gap-2 pt-1">
+              {videos.map((_, i) => (
+                <div
+                  key={i}
+                  onClick={() => setCurrentIndex(i)}
+                  className={`relative h-1 w-8 bg-gray-500/60 rounded-full overflow-hidden cursor-pointer transition-all duration-300 ${
+                    i === currentIndex ? "scale-110" : "opacity-60"
+                  }`}
+                >
+                  <div
+                    className="absolute left-0 top-0 h-full bg-white transition-all duration-200"
+                    style={{
+                      width:
+                        i < currentIndex
+                          ? "100%"
+                          : i === currentIndex
+                          ? `${progress}%`
+                          : "0%",
+                    }}
+                  />
+                </div>
+              ))}
             </div>
-          </>
-        )}
-      </div>
+          </div>
+        </div>
+      )}
 
       {/* Right preview */}
       {videos[nextIndex] && (
         <div
           onClick={nextSlide}
-          className="absolute right-0 top-0 bottom-0 w-1/4 hidden md:flex items-center justify-center cursor-pointer group transition"
+          className="hidden md:block cursor-pointer group transition-transform duration-300 hover:scale-105 overflow-hidden h-[280px]"
         >
           <img
             src={videos[nextIndex].thumbnail}
             alt={videos[nextIndex].title}
-            className="h-full w-full object-cover rounded-lg"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 rounded-lg transition"></div>
+          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition"></div>
         </div>
       )}
-
-      {/* Navigation arrows */}
-      <button
-        onClick={prevSlide}
-        className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/60 p-2 rounded-full text-white z-20 cursor-pointer"
-      >
-        <ChevronLeft size={24} />
-      </button>
-      <button
-        onClick={nextSlide}
-        className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/60 p-2 rounded-full text-white z-20 cursor-pointer"
-      >
-        <ChevronRight size={24} />
-      </button>
-
-      {/* Slide toggles with progress */}
-      <div className="absolute bottom-2 w-full flex justify-center gap-2 z-20">
-        {videos.map((_, i) => (
-          <div
-            key={i}
-            onClick={() => setCurrentIndex(i)}
-            className="relative h-1.5 w-10 bg-gray-500 rounded-full overflow-hidden cursor-pointer"
-          >
-            <div
-              className={`absolute left-0 top-0 h-full bg-white transition-all duration-100`}
-              style={{
-                width:
-                  i < currentIndex
-                    ? "100%"
-                    : i === currentIndex
-                    ? `${progress}%`
-                    : "0%",
-              }}
-            />
-          </div>
-        ))}
-      </div>
     </div>
+
+    {/* Typewriter text BELOW the video frame */}
+    <div className="text-center mt-4 pointer-events-none">
+      <TypeAnimation
+        sequence={[
+          "Africa’s 3D Animation Giant",
+          2000,
+          "Authentic African Storytelling",
+          2000,
+          "World-Class Creativity",
+          2000,
+        ]}
+        wrapper="span"
+        speed={50}
+        repeat={Infinity}
+        className="text-white font-semibold text-sm md:text-base drop-shadow-lg"
+      />
+    </div>
+  </div>
+
+  {/* Navigation arrows */}
+  <button
+    onClick={prevSlide}
+    className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/60 p-3 rounded-full text-white z-20 cursor-pointer hover:bg-black/80 transition"
+  >
+    <ChevronLeft size={22} />
+  </button>
+  <button
+    onClick={nextSlide}
+    className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/60 p-3 rounded-full text-white z-20 cursor-pointer hover:bg-black/80 transition"
+  >
+    <ChevronRight size={22} />
+  </button>
+</div>
+
+
+
   );
 }

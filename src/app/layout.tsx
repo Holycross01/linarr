@@ -3,11 +3,10 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
-import { Montserrat } from "next/font/google"; 
+import { Montserrat } from "next/font/google";
 import "../styles/index.css";
 
 const montserrat = Montserrat({ subsets: ["latin"] });
-
 
 export const metadata: Metadata = {
   title: "Linar Studios | African 3D Animation Studio",
@@ -54,26 +53,17 @@ export const metadata: Metadata = {
   },
 };
 
-
-
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html suppressHydrationWarning lang="en">
-      {/*
-        <head /> will contain the components returned by the nearest parent
-        head.js. Find out more at https://beta.nextjs.org/docs/api-reference/file-conventions/head
-      */}
+    <html lang="en" suppressHydrationWarning>
       <head />
-
       <body className={`bg-[#FCFCFC] dark:bg-black ${montserrat.className}`}>
         <Providers>
-          <Header />
-          {children}
-          <Footer />
+          <ConditionalLayout>{children}</ConditionalLayout>
           <ScrollToTop />
         </Providers>
       </body>
@@ -82,4 +72,4 @@ export default function RootLayout({
 }
 
 import { Providers } from "./providers";
-
+import ConditionalLayout from "@/components/ConditionalLayout";

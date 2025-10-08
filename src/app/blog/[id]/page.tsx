@@ -6,6 +6,7 @@ import SharePost from "@/components/Blog/SharePost";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import api from "@/lib/api";
+import { Blog } from "@/types/blog";
 
 // Define type for blog
 

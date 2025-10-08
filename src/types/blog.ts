@@ -1,12 +1,12 @@
-interface Author {
+export interface Author {
   id: string;
   username: string;
   profilePhoto?: string;
   role?: string;
 }
 
-interface Blog {
-  id: string;
+export interface Blog {
+  id: string | number;
   title: string;
   author: Author; // <-- FIXED
   createdAt: string;
