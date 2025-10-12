@@ -68,7 +68,7 @@ const BlogPage = () => {
       </Head>
 
       <Breadcrumb
-        pageName="Blog Grid"
+        pageName="All Blogs"
         description="Stay updated with our latest blog posts."
       />
 

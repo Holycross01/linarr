@@ -12,13 +12,12 @@ import Video from "@/components/Video";
 // import YouTubeSlideShow from "@/components/YouTubeSlideShow/YouTubeSlideShow";
 import YouTubeSlideShowClient from "@/components/YouTubeSlideShow/YouTubeSlideShowClient";
 
-
 export default function Home() {
   return (
     <>
       <ScrollUp />
       {/* <div className="mt-[4rem]"> */}
-        <YouTubeSlideShowClient />
+      <YouTubeSlideShowClient />
       {/* </div> */}
       <Hero />
       <Features />
@@ -28,7 +27,7 @@ export default function Home() {
       {/* <AboutSectionTwo /> */}
       {/* <Testimonials /> */}
       {/* <Pricing /> */}
-      <Blog />
+      <Blog limit={3} />
       <Contact />
     </>
   );
