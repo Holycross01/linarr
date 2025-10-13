@@ -87,6 +87,7 @@ export default function AddBlogPage() {
         "/blogs",
         {
           title: form.title,
+          description: form.description,
           content: JSON.stringify(form.content),
           imageUrl,
         },

@@ -35,7 +35,7 @@ const BlogDetailsPage = () => {
 
   if (loading) {
     return (
-      <section className="pt-[150px] pb-[120px]">
+      <section className="pt-12 pb-[120px]">
         <div className="container animate-pulse">
           <div className="mx-auto w-full px-4 lg:w-8/12">
             <div className="mb-6 h-8 w-3/4 rounded bg-gray-300 dark:bg-gray-700"></div>
@@ -54,7 +54,7 @@ const BlogDetailsPage = () => {
 
   if (!blog) {
     return (
-      <section className="pt-[150px] pb-[120px]">
+      <section className="pt-12 pb-[120px]">
         <div className="container text-center">
           <p className="text-lg font-semibold text-red-500">Blog not found.</p>
         </div>
@@ -63,7 +63,7 @@ const BlogDetailsPage = () => {
   }
 
   return (
-    <section className="pt-[150px] pb-[120px]">
+    <section className="pt-12 pb-[120px]">
       <div className="container">
         <div className="-mx-4 flex flex-wrap justify-center">
           <div className="w-full px-4 lg:w-8/12">
@@ -95,6 +95,7 @@ const BlogDetailsPage = () => {
                 </p>
               </div>
 
+              <p className="mb-5">{blog?.description}</p>
               {/* Cover Image */}
               {blog.imageUrl && (
                 <div className="mb-10 w-full overflow-hidden rounded-sm">
@@ -126,8 +127,8 @@ const BlogDetailsPage = () => {
                     ))}
                   </div>
                 </div> */}
-                <div className="mb-5">
-                  <h5 className="text-body-color mb-3 text-sm font-medium sm:text-right">
+                <div className="mt-6 mb-5">
+                  <h5 className="text-body-color mb-3 text-sm font-medium">
                     Share this post :
                   </h5>
                   <div className="flex items-center sm:justify-end">
