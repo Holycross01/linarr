@@ -10,6 +10,6 @@ export interface Blog {
   title: string;
   author: Author; // <-- FIXED
   createdAt: string;
-  content: string; // HTML or markdown string
+  content: any; // HTML or markdown string
   imageUrl?: string;
 }

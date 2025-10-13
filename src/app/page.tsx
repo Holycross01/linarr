@@ -25,7 +25,7 @@ export default function Home() {
       {/* <AboutSectionTwo /> */}
       {/* <Testimonials /> */}
       {/* <Pricing /> */}
-      <Blog />
+      <Blog limit={3} />
       <Contact />
     </>
   );

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useParams } from "next/navigation";
 import api from "@/lib/api";
 import { Blog } from "@/types/blog";
+import BlogContentRenderer from "@/components/Blog/BlogContentRenderer";
 
 // Define type for blog
 
@@ -36,7 +37,7 @@ const BlogDetailsPage = () => {
     return (
       <section className="pt-[150px] pb-[120px]">
         <div className="container animate-pulse">
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto w-full px-4 lg:w-8/12">
             <div className="mb-6 h-8 w-3/4 rounded bg-gray-300 dark:bg-gray-700"></div>
             <div className="mb-4 h-4 w-1/3 rounded bg-gray-300 dark:bg-gray-700"></div>
             <div className="mb-6 h-60 w-full rounded bg-gray-300 dark:bg-gray-700"></div>
@@ -109,10 +110,9 @@ const BlogDetailsPage = () => {
               )}
 
               {/* Blog Content */}
-              <div
-                className="text-body-color mb-10 text-base leading-relaxed font-medium sm:text-lg"
-                dangerouslySetInnerHTML={{ __html: blog.content }}
-              />
+              <div>
+                <BlogContentRenderer content={blog.content} />
+              </div>
 
               {/* Tags + Share */}
               <div className="items-center justify-between sm:flex">
