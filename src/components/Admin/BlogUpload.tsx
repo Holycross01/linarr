@@ -9,13 +9,18 @@ import BlogEditor from "./BlogEditor";
 
 interface BlogForm {
   title: string;
+  description: string;
   content: any;
   coverImage?: string;
 }
 
 export default function AddBlogPage() {
   const router = useRouter();
-  const [form, setForm] = useState<BlogForm>({ title: "", content: "" });
+  const [form, setForm] = useState<BlogForm>({
+    title: "",
+    content: "",
+    description: "",
+  });
   const [coverImage, setCoverImage] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -106,7 +111,7 @@ export default function AddBlogPage() {
 
   return (
     <motion.section
-      className="mx-auto py-8"
+      className="mx-auto pb-8"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
@@ -118,6 +123,15 @@ export default function AddBlogPage() {
           placeholder="Blog Title"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
+          required
+          className="focus:border-primary-500 w-full rounded-md border border-gray-300 px-4 py-2 text-sm outline-none focus:ring-1 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+        />
+
+        <textarea
+          rows={3}
+          placeholder="Short Description about this blog post..."
+          value={form.description}
+          onChange={(e) => setForm({ ...form, description: e.target.value })}
           required
           className="focus:border-primary-500 w-full rounded-md border border-gray-300 px-4 py-2 text-sm outline-none focus:ring-1 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
         />
