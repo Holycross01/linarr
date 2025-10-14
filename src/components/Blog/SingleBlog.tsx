@@ -41,7 +41,7 @@ const SingleBlog = ({ blog }: { blog: Blog }) => {
         </h3>
 
         {/* Shortened blog content */}
-        <p className="border-body-color/10 text-body-color mb-6 line-clamp-3 border-b pb-6 text-base font-medium dark:border-white/10">
+        <p className="mb-7 line-clamp-3 border-b pb-9 text-base font-medium opacity-60 dark:border-white/10">
           {description}
         </p>
 
