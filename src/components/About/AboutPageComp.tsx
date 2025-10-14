@@ -11,28 +11,28 @@ const cardVariants = {
   }),
 };
 
-const teamMembers = [
-  {
-    name: "Amina Yusuf",
-    role: "Creative Director",
-    image: "https://thispersondoesnotexist.com/image", // AI placeholder
-  },
-  {
-    name: "Tunde Adewale",
-    role: "Lead Animator",
-    image: "https://thispersondoesnotexist.com/image", // AI placeholder
-  },
-  {
-    name: "Ngozi Okafor",
-    role: "Producer",
-    image: "https://thispersondoesnotexist.com/image", // AI placeholder
-  },
-  {
-    name: "Kwame Mensah",
-    role: "Technical Director",
-    image: "https://thispersondoesnotexist.com/image", // AI placeholder
-  },
-];
+// const teamMembers = [
+//   {
+//     name: "Amina Yusuf",
+//     role: "Creative Director",
+//     image: "https://thispersondoesnotexist.com/image", // AI placeholder
+//   },
+//   {
+//     name: "Tunde Adewale",
+//     role: "Lead Animator",
+//     image: "https://thispersondoesnotexist.com/image", // AI placeholder
+//   },
+//   {
+//     name: "Ngozi Okafor",
+//     role: "Producer",
+//     image: "https://thispersondoesnotexist.com/image", // AI placeholder
+//   },
+//   {
+//     name: "Kwame Mensah",
+//     role: "Technical Director",
+//     image: "https://thispersondoesnotexist.com/image", // AI placeholder
+//   },
+// ];
 
 const AboutPageComp = () => {
   return (
@@ -116,7 +116,7 @@ const AboutPageComp = () => {
         </div>
 
         {/* Team Section */}
-        <div>
+        {/* <div>
           <h2 className="text-2xl font-bold text-center mb-10">Our Team</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {teamMembers.map((member, i) => (
@@ -139,7 +139,7 @@ const AboutPageComp = () => {
               </motion.div>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );
