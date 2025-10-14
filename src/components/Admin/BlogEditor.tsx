@@ -10,7 +10,9 @@ interface BlogEditorProps {
 const BlogEditor: React.FC<BlogEditorProps> = ({ onChange, initialData }) => {
   const editorRef = useRef<any>(null);
   const [isReady, setIsReady] = useState(false);
-  const [editorId] = useState(() => `editorjs-${Math.random().toString(36).substr(2, 9)}`);
+  const [editorId] = useState(
+    () => `editorjs-${Math.random().toString(36).substr(2, 9)}`,
+  );
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -49,11 +51,18 @@ const BlogEditor: React.FC<BlogEditorProps> = ({ onChange, initialData }) => {
                     const formData = new FormData();
                     formData.append("file", file);
                     try {
-                      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/upload`, {
-                        method: "POST",
-                        body: formData,
-                      });
-                      if (!res.ok) throw new Error("Upload failed");
+                      const res = await fetch(
+                        `${process.env.NEXT_PUBLIC_BASE_URL}upload`,
+                        {
+                          method: "POST",
+                          body: formData,
+                        },
+                      );
+
+                      if (!res.ok) {
+                        throw new Error("Upload failed");
+                      }
+
                       const data = await res.json();
                       return {
                         success: 1,
