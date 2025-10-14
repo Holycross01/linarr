@@ -35,7 +35,7 @@ const BlogPage = () => {
     } finally {
       setLoading(false);
     }
-  }, [page, loading, hasMore]);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(

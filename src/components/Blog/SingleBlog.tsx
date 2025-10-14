@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const SingleBlog = ({ blog }: { blog: Blog }) => {
-  const { id, title, content, imageUrl, author, createdAt } = blog;
+  const { id, title, description, content, imageUrl, author, createdAt } = blog;
 
   return (
     <div className="group shadow-one hover:shadow-two dark:bg-dark dark:hover:shadow-gray-dark relative overflow-hidden rounded-xs bg-white duration-300">
@@ -41,10 +41,9 @@ const SingleBlog = ({ blog }: { blog: Blog }) => {
         </h3>
 
         {/* Shortened blog content */}
-        <p
-          dangerouslySetInnerHTML={{ __html: content }}
-          className="border-body-color/10 text-body-color mb-6 line-clamp-3 border-b pb-6 text-base font-medium dark:border-white/10"
-        ></p>
+        <p className="border-body-color/10 text-body-color mb-6 line-clamp-3 border-b pb-6 text-base font-medium dark:border-white/10">
+          {description}
+        </p>
 
         {/* Author + Date */}
         <div className="flex items-center justify-between">
