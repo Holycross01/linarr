@@ -59,7 +59,7 @@ const BlogEditor: React.FC<BlogEditorProps> = ({ onChange, initialData }) => {
 
                     try {
                       const res = await fetch(
-                        `${process.env.NEXT_PUBLIC_BASE_URL}/upload`,
+                        `${process.env.NEXT_PUBLIC_BASE_URL}upload`,
                         {
                           method: "POST",
                           body: formData,

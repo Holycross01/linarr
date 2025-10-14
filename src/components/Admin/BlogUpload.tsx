@@ -36,7 +36,7 @@ export default function AddBlogPage() {
     const formData = new FormData();
     formData.append("file", coverImage);
 
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/upload`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}upload`, {
       method: "POST",
       body: formData,
     });
