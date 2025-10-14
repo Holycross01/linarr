@@ -1,146 +1,203 @@
 "use client";
 
 import { useState } from "react";
-import api from "@/lib/api";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Tags, Upload } from "lucide-react";
-import dynamic from "next/dynamic";
-
-const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
-import "react-quill/dist/quill.snow.css";
+import { UploadCloud, XCircle } from "lucide-react";
+import api from "@/lib/api";
+import BlogEditor from "./BlogEditor";
 
 interface BlogForm {
   title: string;
-  content: string;
-  image: File | null;
-  tags: string[];
+  description: string;
+  content: any;
+  coverImage?: string;
 }
 
-const BlogUploadForm = () => {
+export default function AddBlogPage() {
+  const router = useRouter();
   const [form, setForm] = useState<BlogForm>({
     title: "",
     content: "",
-    image: null,
-    tags: [],
+    description: "",
   });
-  const [tagInput, setTagInput] = useState("");
+  const [coverImage, setCoverImage] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const token =
+    typeof window !== "undefined" ? localStorage.getItem("token") : "";
+
+  // ✅ Upload to Cloudinary endpoint
+  const uploadCoverImage = async (): Promise<string | null> => {
+    if (!coverImage) return null;
+
+    const formData = new FormData();
+    formData.append("file", coverImage);
+
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/upload`, {
+      method: "POST",
+      body: formData,
+    });
+
+    if (!res.ok) throw new Error("Image upload failed");
+    const data = await res.json();
+    return data?.file?.url;
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    setLoading(true);
-
-    try {
-      const data = new FormData();
-      data.append("title", form.title);
-      data.append("content", form.content);
-      if (form.image) data.append("image", form.image);
-      data.append("tags", JSON.stringify(form.tags));
-
-      await api.post("/blogs", data, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-
-      alert("Blog created successfully!");
-      setForm({ title: "", content: "", image: null, tags: [] });
-    } catch (err) {
-      console.error("Blog creation failed:", err);
-      alert("Failed to create blog");
-    } finally {
-      setLoading(false);
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith("image/")) {
+      setCoverImage(file);
+      setPreview(URL.createObjectURL(file));
     }
   };
 
-  const addTag = () => {
-    if (tagInput && !form.tags.includes(tagInput)) {
-      setForm({ ...form, tags: [...form.tags, tagInput] });
-      setTagInput("");
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file && file.type.startsWith("image/")) {
+      setCoverImage(file);
+      setPreview(URL.createObjectURL(file));
+    }
+  };
+
+  const handleRemoveImage = () => {
+    setCoverImage(null);
+    setPreview(null);
+  };
+
+  // ✅ Submit the blog
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.title.trim()) return alert("Please enter a blog title.");
+    if (!form.content) return alert("Please write some content.");
+
+    setLoading(true);
+    try {
+      let imageUrl = null;
+      if (coverImage) {
+        setUploading(true);
+        imageUrl = await uploadCoverImage();
+        setUploading(false);
+      }
+
+      await api.post(
+        "/blogs",
+        {
+          title: form.title,
+          description: form.description,
+          content: JSON.stringify(form.content),
+          imageUrl,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        },
+      );
+
+      alert("✅ Blog uploaded successfully!");
+      router.push("/admin/dashboard");
+    } catch (err) {
+      console.error("Upload failed:", err);
+      alert("❌ Failed to upload blog");
+    } finally {
+      setLoading(false);
+      setUploading(false);
     }
   };
 
   return (
-    <motion.form
-      onSubmit={handleSubmit}
-      initial={{ opacity: 0, y: 30 }}
+    <motion.section
+      className="mx-auto pb-8"
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="space-y-6"
+      transition={{ duration: 0.4 }}
     >
-      {/* Title */}
-      <input
-        type="text"
-        placeholder="Blog Title"
-        value={form.title}
-        onChange={(e) => setForm({ ...form, title: e.target.value })}
-        required
-        className="w-full rounded-md border border-gray-300 px-4 py-2 text-sm outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-      />
-
-      {/* Image Upload */}
-      <div className="flex items-center gap-2">
-        <Upload size={20} className="text-gray-400" />
+      <form onSubmit={handleSubmit} className="space-y-6">
+        {/* Title */}
         <input
-          type="file"
-          accept="image/*"
-          onChange={(e) =>
-            setForm({
-              ...form,
-              image: e.target.files ? e.target.files[0] : null,
-            })
-          }
-          className="w-full text-sm"
+          type="text"
+          placeholder="Blog Title"
+          value={form.title}
+          onChange={(e) => setForm({ ...form, title: e.target.value })}
+          required
+          className="focus:border-primary-500 w-full rounded-md border border-gray-300 px-4 py-2 text-sm outline-none focus:ring-1 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
         />
-      </div>
 
-      {/* Tags */}
-      <div>
-        <div className="mb-2 flex items-center gap-2">
-          <Tags size={20} className="text-gray-400" />
-          <input
-            type="text"
-            placeholder="Add a tag"
-            value={tagInput}
-            onChange={(e) => setTagInput(e.target.value)}
-            className="flex-1 rounded-md border border-gray-300 px-4 py-2 text-sm outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-          />
-          <button
-            type="button"
-            onClick={addTag}
-            className="bg-primary hover:bg-primary/90 rounded-md px-3 py-1 text-white transition"
-          >
-            Add
-          </button>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {form.tags.map((tag, i) => (
-            <span
-              key={i}
-              className="rounded-md bg-gray-200 px-2 py-1 text-xs font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-200"
+        <textarea
+          rows={3}
+          placeholder="Short Description about this blog post..."
+          value={form.description}
+          onChange={(e) => setForm({ ...form, description: e.target.value })}
+          required
+          className="focus:border-primary-500 w-full rounded-md border border-gray-300 px-4 py-2 text-sm outline-none focus:ring-1 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+        />
+
+        {/* 🖼️ Modern Cover Image Upload */}
+        <div
+          className="hover:border-primary-400 relative flex h-56 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-4 text-center transition dark:border-gray-700 dark:bg-gray-800"
+          onDrop={handleDrop}
+          onDragOver={(e) => e.preventDefault()}
+        >
+          {!preview ? (
+            <>
+              <UploadCloud className="mb-3 h-10 w-10 text-gray-400" />
+              <p className="text-sm text-gray-500">
+                Drag & drop your cover image here
+              </p>
+              <p className="text-xs text-gray-400">or click to browse</p>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleFileSelect}
+                className="absolute inset-0 cursor-pointer opacity-0"
+              />
+            </>
+          ) : (
+            <motion.div
+              className="relative h-full w-full overflow-hidden rounded-lg"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
             >
-              {tag}
-            </span>
-          ))}
+              <img
+                src={preview}
+                alt="Preview"
+                className="h-full w-full rounded-lg object-cover"
+              />
+              <button
+                type="button"
+                onClick={handleRemoveImage}
+                className="absolute top-2 right-2 rounded-full bg-black/60 p-1.5 text-white transition hover:bg-black/80"
+              >
+                <XCircle className="h-5 w-5" />
+              </button>
+            </motion.div>
+          )}
         </div>
-      </div>
 
-      {/* Rich Text Editor */}
-      <ReactQuill
-        theme="snow"
-        value={form.content}
-        onChange={(val) => setForm({ ...form, content: val })}
-        className="h-60 bg-white dark:bg-gray-800 dark:text-white"
-      />
+        {/* Blog Editor */}
+        <BlogEditor
+          onChange={(data) => setForm((f) => ({ ...f, content: data }))}
+          initialData={form.content}
+        />
 
-      {/* Submit */}
-      <button
-        type="submit"
-        disabled={loading}
-        className="bg-primary hover:bg-primary/90 w-full rounded-md px-4 py-2 text-white transition disabled:opacity-50"
-      >
-        {loading ? "Uploading..." : "Upload Blog"}
-      </button>
-    </motion.form>
+        {/* Submit */}
+        <button
+          type="submit"
+          disabled={loading || uploading}
+          className="bg-primary hover:bg-primary/80 w-full rounded-md px-4 py-2 font-medium text-white transition disabled:opacity-50"
+        >
+          {loading
+            ? "Publishing..."
+            : uploading
+              ? "Uploading image..."
+              : "Publish Blog"}
+        </button>
+      </form>
+    </motion.section>
   );
-};
-
-export default BlogUploadForm;
+}

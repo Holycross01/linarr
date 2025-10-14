@@ -48,12 +48,12 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="dark:bg-dark flex h-screen bg-gray-100">
+    <div className="dark:bg-dark bg-gray-0 flex h-screen">
       {/* Sidebar */}
-      <motion.aside
-        initial={{ x: -250 }}
-        animate={{ x: sidebarOpen ? 0 : -250 }}
-        transition={{ duration: 0.3 }}
+      <aside
+        // initial={{ x: -250 }}
+        // animate={{ x: sidebarOpen ? 0 : -250 }}
+        // transition={{ duration: 0.3 }}
         className="fixed top-0 left-0 z-40 h-full w-60 bg-white shadow-lg md:static md:translate-x-0 dark:bg-gray-900"
       >
         <div className="flex items-center justify-between p-4 md:hidden">
@@ -91,10 +91,10 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             <LogOut size={18} /> Logout
           </button>
         </div>
-      </motion.aside>
+      </aside>
 
       {/* Main Content */}
-      <div className="flex flex-1 flex-col md:ml-60">
+      <div className="flex flex-1 flex-col">
         {/* Topbar */}
         <header className="flex items-center justify-between bg-white px-4 py-3 shadow dark:bg-gray-900">
           <button

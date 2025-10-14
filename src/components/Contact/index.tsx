@@ -1,44 +1,61 @@
-"use client"
+"use client";
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { motion } from "framer-motion";
 import { easeOut } from "framer-motion";
+import api from "@/lib/api"; // ✅ make sure this exists and is your axios instance
 
 const Contact = () => {
   const [mounted, setMounted] = useState(false);
   const { theme } = useTheme();
 
-  // Variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.3 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: easeOut },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.9, ease: easeOut },
-    },
-  };
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const [feedback, setFeedback] = useState<null | {
+    type: "success" | "error";
+    message: string;
+  }>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFeedback(null);
+    setLoading(true);
+    try {
+      const { data } = await api.post("/contact", formData); // ✅ Backend endpoint
+      if (data?.message) {
+        setFeedback({
+          type: "success",
+          message: "Message sent successfully! We'll get back to you soon.",
+        });
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        throw new Error("Something went wrong");
+      }
+    } catch (err) {
+      console.error(err);
+      setFeedback({
+        type: "error",
+        message: "Failed to send message. Please try again later.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   if (!mounted) {
     return (
@@ -51,116 +68,139 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className={`${theme === 'light' && '!bg-[var(--color-custom-cream)]'} overflow-hidden py-16 md:py-20 lg:py-28`}
+      className={`${theme === "light" && "!bg-[var(--color-custom-cream)]"} overflow-hidden py-16 md:py-20 lg:py-28`}
     >
       <div className="container">
         <div className="border-[#f0f0f0] dark:border-white/10">
           <motion.div
-            variants={containerVariants}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.3 } },
+            }}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             className="flex justify-center"
           >
             <motion.div
-              variants={cardVariants}
+              variants={{
+                hidden: { opacity: 0, scale: 0.9 },
+                visible: {
+                  opacity: 1,
+                  scale: 1,
+                  transition: { duration: 0.9, ease: easeOut },
+                },
+              }}
               className="w-full px-4 lg:w-8/12 xl:w-7/12"
             >
               <motion.div
-                variants={itemVariants}
-                className="mb-12 rounded-md bg-white px-8 py-11 shadow-three dark:bg-gray-dark sm:p-[55px] lg:mb-5 lg:px-10 xl:p-[55px]"
+                variants={{
+                  hidden: { opacity: 0, y: 30 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.8, ease: easeOut },
+                  },
+                }}
+                className="shadow-three dark:bg-gray-dark mb-12 rounded-md bg-white px-8 py-11 sm:p-[55px] lg:mb-5 lg:px-10 xl:p-[55px]"
               >
-                {/* Title */}
-                <motion.h2
-                  variants={itemVariants}
-                  className="mb-3 text-center text-3xl font-bold text-black dark:text-white sm:text-4xl"
-                >
+                <motion.h2 className="mb-3 text-center text-3xl font-bold text-black sm:text-4xl dark:text-white">
                   Contact Linar Studios
                 </motion.h2>
-                <motion.p
-                  variants={itemVariants}
-                  className="mb-12 text-center text-base font-medium text-body-color"
-                >
-                  Have a project in mind or need support? Reach out to our team and we’ll get back to you as soon as possible.
+                <motion.p className="text-body-color mb-12 text-center text-base font-medium">
+                  Have a project in mind or need support? Reach out to our team
+                  and we’ll get back to you as soon as possible.
                 </motion.p>
 
-                {/* Form */}
-                <motion.form
-                  variants={containerVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  className="mx-auto max-w-2xl"
-                >
+                <form onSubmit={handleSubmit} className="mx-auto max-w-2xl">
                   <div className="-mx-4 flex flex-wrap">
-                    {/* Name */}
-                    <motion.div variants={itemVariants} className="w-full px-4 md:w-1/2">
+                    <div className="w-full px-4 md:w-1/2">
                       <div className="mb-8">
                         <label
                           htmlFor="name"
-                          className="mb-3 block text-sm font-medium text-dark dark:text-white"
+                          className="text-dark mb-3 block text-sm font-medium dark:text-white"
                         >
                           Your Name
                         </label>
                         <input
                           type="text"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleChange}
                           placeholder="Enter your name"
-                          className="border-stroke w-full rounded-md border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-hidden focus:border-[var(--color-primary)] dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:shadow-two"
+                          required
+                          className="border-stroke text-body-color dark:text-body-color-dark dark:shadow-two w-full rounded-md border bg-[#f8f8f8] px-6 py-3 text-base outline-hidden focus:border-[var(--color-primary)] dark:border-transparent dark:bg-[#2C303B]"
                         />
                       </div>
-                    </motion.div>
+                    </div>
 
-                    {/* Email */}
-                    <motion.div variants={itemVariants} className="w-full px-4 md:w-1/2">
+                    <div className="w-full px-4 md:w-1/2">
                       <div className="mb-8">
                         <label
                           htmlFor="email"
-                          className="mb-3 block text-sm font-medium text-dark dark:text-white"
+                          className="text-dark mb-3 block text-sm font-medium dark:text-white"
                         >
                           Your Email
                         </label>
                         <input
                           type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
                           placeholder="Enter your email"
-                          className="border-stroke w-full rounded-md border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-hidden focus:border-[var(--color-primary)] dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:shadow-two"
+                          required
+                          className="border-stroke text-body-color dark:text-body-color-dark dark:shadow-two w-full rounded-md border bg-[#f8f8f8] px-6 py-3 text-base outline-hidden focus:border-[var(--color-primary)] dark:border-transparent dark:bg-[#2C303B]"
                         />
                       </div>
-                    </motion.div>
+                    </div>
 
-                    {/* Message */}
-                    <motion.div variants={itemVariants} className="w-full px-4">
+                    <div className="w-full px-4">
                       <div className="mb-8">
                         <label
                           htmlFor="message"
-                          className="mb-3 block text-sm font-medium text-dark dark:text-white"
+                          className="text-dark mb-3 block text-sm font-medium dark:text-white"
                         >
                           Your Message
                         </label>
                         <textarea
                           name="message"
+                          value={formData.message}
+                          onChange={handleChange}
                           rows={5}
                           placeholder="Enter your message"
-                          className="border-stroke w-full resize-none rounded-md border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-hidden focus:border-[var(--color-primary)] dark:border-transparent dark:bg-[#2C303B] dark:text-body-color-dark dark:shadow-two"
+                          required
+                          className="border-stroke text-body-color dark:text-body-color-dark dark:shadow-two w-full resize-none rounded-md border bg-[#f8f8f8] px-6 py-3 text-base outline-hidden focus:border-[var(--color-primary)] dark:border-transparent dark:bg-[#2C303B]"
                         ></textarea>
                       </div>
-                    </motion.div>
+                    </div>
 
-                    {/* Button */}
-                    <motion.div
-                      variants={itemVariants}
-                      className="w-full px-4 text-center"
-                    >
-                      <motion.button
+                    <div className="w-full px-4 text-center">
+                      <button
                         type="submit"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="rounded-md bg-[var(--color-accent)] cursor-pointer px-9 py-4 text-base font-medium text-white shadow-md transition duration-300 hover:opacity-90"
+                        disabled={loading}
+                        className={`rounded-md bg-[var(--color-accent)] px-9 py-4 text-base font-medium text-white shadow-md transition duration-300 hover:opacity-90 ${
+                          loading
+                            ? "cursor-not-allowed opacity-60"
+                            : "cursor-pointer"
+                        }`}
                       >
-                        Send Message
-                      </motion.button>
-                    </motion.div>
+                        {loading ? "Sending..." : "Send Message"}
+                      </button>
+                    </div>
                   </div>
-                </motion.form>
+                </form>
+
+                {feedback && (
+                  <p
+                    className={`mt-6 text-center text-sm font-medium ${
+                      feedback.type === "success"
+                        ? "text-green-600"
+                        : "text-red-500"
+                    }`}
+                  >
+                    {feedback.message}
+                  </p>
+                )}
               </motion.div>
             </motion.div>
           </motion.div>
