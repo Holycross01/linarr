@@ -1,16 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { UploadCloud, XCircle } from "lucide-react";
 import api from "@/lib/api";
-import BlogEditor from "./BlogEditor";
+import BlogEditor from "./QuillEditor";
 
 interface BlogForm {
   title: string;
   description: string;
-  content: any;
+  content: string; // HTML string from Quill (ensure BlogEditor returns HTML)
   coverImage?: string;
 }
 
@@ -21,79 +21,89 @@ export default function AddBlogPage() {
     content: "",
     description: "",
   });
-  const [coverImage, setCoverImage] = useState<File | null>(null);
+  const [coverFile, setCoverFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const token =
-    typeof window !== "undefined" ? localStorage.getItem("token") : "";
-
-  // ✅ Upload to Cloudinary endpoint
-  const uploadCoverImage = async (): Promise<string | null> => {
-    if (!coverImage) return null;
-
-    const formData = new FormData();
-    formData.append("file", coverImage);
-
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}upload`, {
-      method: "POST",
-      body: formData,
-    });
-
-    if (!res.ok) throw new Error("Image upload failed");
-    const data = await res.json();
-    return data?.file?.url;
-  };
+  // cleanup preview URL on unmount
+  useEffect(() => {
+    return () => {
+      if (preview) URL.revokeObjectURL(preview);
+    };
+  }, [preview]);
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    const file = e.dataTransfer.files[0];
+    const file = e.dataTransfer.files?.[0];
     if (file && file.type.startsWith("image/")) {
-      setCoverImage(file);
-      setPreview(URL.createObjectURL(file));
+      setCoverFile(file);
+      const url = URL.createObjectURL(file);
+      setPreview(url);
     }
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file && file.type.startsWith("image/")) {
-      setCoverImage(file);
-      setPreview(URL.createObjectURL(file));
+      setCoverFile(file);
+      const url = URL.createObjectURL(file);
+      setPreview(url);
     }
   };
 
   const handleRemoveImage = () => {
-    setCoverImage(null);
+    if (preview) {
+      URL.revokeObjectURL(preview);
+    }
+    setCoverFile(null);
     setPreview(null);
   };
 
-  // ✅ Submit the blog
+  // Upload cover image using your axios 'api' (includes auth and baseURL settings)
+  const uploadCoverImage = async (): Promise<string | null> => {
+    if (!coverFile) return null;
+    const formData = new FormData();
+    formData.append("file", coverFile);
+
+    // use api (axios) so Authorization and baseURL defaults are used
+    const res = await api.post("/upload", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+
+    // adjust based on your upload response shape
+    // the example earlier returned { file: { url: '...' } }
+    const url = res?.data?.file?.url ?? res?.data?.url ?? null;
+    return url;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.title.trim()) return alert("Please enter a blog title.");
-    if (!form.content) return alert("Please write some content.");
+    if (!form.content || !form.content.trim())
+      return alert("Please write some content.");
 
     setLoading(true);
     try {
-      let imageUrl = null;
-      if (coverImage) {
+      let imageUrl: string | null = null;
+
+      if (coverFile) {
         setUploading(true);
         imageUrl = await uploadCoverImage();
         setUploading(false);
       }
 
+      // IMPORTANT: send content as plain HTML string (not JSON.stringify)
       await api.post(
         "/blogs",
         {
           title: form.title,
           description: form.description,
-          content: JSON.stringify(form.content),
+          content: form.content, // HTML
           imageUrl,
         },
         {
           headers: {
-            Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
         },
@@ -101,9 +111,11 @@ export default function AddBlogPage() {
 
       alert("✅ Blog uploaded successfully!");
       router.push("/admin/dashboard");
-    } catch (err) {
+    } catch (err: any) {
       console.error("Upload failed:", err);
-      alert("❌ Failed to upload blog");
+      const msg =
+        err?.response?.data?.message ?? err?.message ?? "Unknown error";
+      alert("❌ Failed to upload blog: " + msg);
     } finally {
       setLoading(false);
       setUploading(false);
@@ -133,23 +145,33 @@ export default function AddBlogPage() {
           placeholder="Short Description about this blog post..."
           value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })}
-          required
           className="focus:border-primary-500 w-full rounded-md border border-gray-300 px-4 py-2 text-sm outline-none focus:ring-1 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
         />
 
-        {/* 🖼️ Modern Cover Image Upload */}
+        {/* Modern Cover Image Upload */}
         <div
-          className="hover:border-primary-400 relative flex h-56 w-full cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-4 text-center transition dark:border-gray-700 dark:bg-gray-800"
           onDrop={handleDrop}
           onDragOver={(e) => e.preventDefault()}
+          className={`group relative flex h-64 w-full cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed ${
+            preview
+              ? "border-transparent bg-transparent"
+              : "border-gray-300 bg-gray-50 dark:border-gray-700 dark:bg-gray-800"
+          } hover:border-primary-400 overflow-hidden transition-all hover:bg-gray-100 dark:hover:bg-gray-700`}
         >
           {!preview ? (
             <>
-              <UploadCloud className="mb-3 h-10 w-10 text-gray-400" />
-              <p className="text-sm text-gray-500">
-                Drag & drop your cover image here
-              </p>
-              <p className="text-xs text-gray-400">or click to browse</p>
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="flex flex-col items-center text-center"
+              >
+                <UploadCloud className="group-hover:text-primary-500 mb-3 h-10 w-10 text-gray-400 transition group-hover:scale-110" />
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-300">
+                  Drag & drop your cover image
+                </p>
+                <p className="mt-1 text-xs text-gray-400">or click to browse</p>
+              </motion.div>
               <input
                 type="file"
                 accept="image/*"
@@ -159,37 +181,42 @@ export default function AddBlogPage() {
             </>
           ) : (
             <motion.div
-              className="relative h-full w-full overflow-hidden rounded-lg"
+              className="relative h-full w-full overflow-hidden rounded-2xl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
+              transition={{ duration: 0.3 }}
             >
               <img
                 src={preview}
-                alt="Preview"
-                className="h-full w-full rounded-lg object-cover"
+                alt="Cover Preview"
+                className="h-full w-full object-cover transition-all duration-300 group-hover:scale-105"
               />
+
+              <div className="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/30"></div>
+
               <button
                 type="button"
                 onClick={handleRemoveImage}
-                className="absolute top-2 right-2 rounded-full bg-black/60 p-1.5 text-white transition hover:bg-black/80"
+                className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/70 px-2 py-1 text-xs text-white opacity-0 transition-all group-hover:opacity-100 hover:bg-black"
               >
-                <XCircle className="h-5 w-5" />
+                <XCircle className="h-4 w-4" />
+                Remove
               </button>
             </motion.div>
           )}
         </div>
 
-        {/* Blog Editor */}
+        {/* Blog Editor: make sure BlogEditor calls onChange(htmlString) */}
         <BlogEditor
           onChange={(data) => setForm((f) => ({ ...f, content: data }))}
-          initialData={form.content}
+          value={form.content}
         />
 
         {/* Submit */}
         <button
           type="submit"
           disabled={loading || uploading}
-          className="bg-primary hover:bg-primary/80 w-full rounded-md px-4 py-2 font-medium text-white transition disabled:opacity-50"
+          className="bg-primary hover:bg-primary/80 mt-9 w-full rounded-md px-4 py-2 font-medium text-white transition disabled:opacity-50"
         >
           {loading
             ? "Publishing..."

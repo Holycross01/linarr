@@ -7,9 +7,6 @@ import Image from "next/image";
 import { useParams } from "next/navigation";
 import api from "@/lib/api";
 import { Blog } from "@/types/blog";
-import BlogContentRenderer from "@/components/Blog/BlogContentRenderer";
-
-// Define type for blog
 
 const BlogDetailsPage = () => {
   const { id } = useParams();
@@ -106,14 +103,16 @@ const BlogDetailsPage = () => {
                       fill
                       className="object-cover object-center"
                     />
+                    {/* <img src={blog.imageUrl} alt={blog.title} /> */}
                   </div>
                 </div>
               )}
 
               {/* Blog Content */}
-              <div>
-                <BlogContentRenderer content={blog.content} />
-              </div>
+              <div
+                className="prose dark:prose-invert max-w-none"
+                dangerouslySetInnerHTML={{ __html: blog.content }}
+              />
 
               {/* Tags + Share */}
               <div className="items-center justify-between sm:flex">
