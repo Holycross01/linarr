@@ -10,15 +10,19 @@ import React, {
 } from "react";
 import dynamic from "next/dynamic";
 
-// ✅ Load ReactQuill dynamically (client-side only)
-const ReactQuill = dynamic(
-  async () => {
-    const RQ = await import("react-quill");
-    await import("react-quill/dist/quill.snow.css"); // ✅ CSS only loads on client
-    return RQ.default;
-  },
-  { ssr: false },
-);
+let QuillStylesLoaded = false;
+
+// ✅ Load CSS only when window is defined (client-side)
+if (typeof window !== "undefined" && !QuillStylesLoaded) {
+  import("react-quill-new/dist/quill.snow.css");
+  QuillStylesLoaded = true;
+}
+
+// ✅ Dynamically import Quill (client-only)
+const ReactQuill = dynamic(() => import("react-quill-new"), {
+  ssr: false,
+  loading: () => <p>Loading editor...</p>,
+});
 
 interface QuillEditorProps {
   value: string;
@@ -32,7 +36,6 @@ const QuillEditor = forwardRef<any, QuillEditorProps>(
     const quillRef = useRef<any>(null);
     const [editor, setEditor] = useState<any>(null);
 
-    // ✅ Expose editor instance to parent
     useImperativeHandle(ref, () => ({
       getEditor: () => quillRef.current?.getEditor?.(),
     }));
@@ -43,7 +46,6 @@ const QuillEditor = forwardRef<any, QuillEditorProps>(
       }
     }, [quillRef, editor]);
 
-    // ✅ Image upload handler
     const imageHandler = async () => {
       const input = document.createElement("input");
       input.type = "file";
@@ -66,7 +68,7 @@ const QuillEditor = forwardRef<any, QuillEditorProps>(
 
           const data = await res.json();
           const url = data?.file?.url || data?.url;
-          if (!url) throw new Error("No URL returned from upload");
+          if (!url) throw new Error("No URL returned");
 
           const range = editor?.getSelection(true);
           if (range) {
@@ -82,7 +84,6 @@ const QuillEditor = forwardRef<any, QuillEditorProps>(
       };
     };
 
-    // ✅ Quill configuration
     const modules = useMemo(
       () => ({
         toolbar: {
@@ -99,7 +100,7 @@ const QuillEditor = forwardRef<any, QuillEditorProps>(
         },
         clipboard: { matchVisual: false },
       }),
-      [editor],
+      [editor]
     );
 
     const formats = [
@@ -120,16 +121,17 @@ const QuillEditor = forwardRef<any, QuillEditorProps>(
 
     return (
       <div className="relative w-full overflow-hidden rounded-md border border-gray-300 dark:border-gray-700">
-        <ReactQuill
-          ref={quillRef as unknown as React.LegacyRef<any>} // ✅ TS-safe ref
-          theme="snow"
-          value={value}
-          onChange={onChange}
-          modules={modules}
-          formats={formats}
-          placeholder={placeholder}
-          className="max-h-[500px] min-h-[300px] overflow-y-auto bg-white dark:bg-gray-800"
-        />
+        {React.createElement(ReactQuill as any, {
+          ref: quillRef,
+          theme: "snow",
+          value,
+          onChange,
+          modules,
+          formats,
+          placeholder,
+          className:
+            "max-h-[500px] min-h-[300px] overflow-y-auto bg-white dark:bg-gray-800",
+        })}
 
         <style jsx global>{`
           .ql-container {
@@ -147,7 +149,7 @@ const QuillEditor = forwardRef<any, QuillEditorProps>(
         `}</style>
       </div>
     );
-  },
+  }
 );
 
 QuillEditor.displayName = "QuillEditor";

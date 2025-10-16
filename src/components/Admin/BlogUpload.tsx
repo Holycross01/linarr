@@ -5,7 +5,14 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { UploadCloud, XCircle } from "lucide-react";
 import api from "@/lib/api";
-import BlogEditor from "./QuillEditor";
+import dynamic from "next/dynamic";
+// import BlogEditor from "./QuillEditor";
+
+
+const BlogEditor = dynamic(() => import("./QuillEditor"), {
+  ssr: false,
+  loading: () => <p>Loading editor...</p>,
+});
 
 interface BlogForm {
   title: string;
