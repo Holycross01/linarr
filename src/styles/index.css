@@ -164,6 +164,10 @@ layer(base);
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 .animate-shimmer {
   animation: shimmer 12s ease-in-out infinite;
 }
