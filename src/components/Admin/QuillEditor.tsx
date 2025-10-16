@@ -103,21 +103,20 @@ const QuillEditor = forwardRef<any, QuillEditorProps>(
       [editor]
     );
 
-    const formats = [
-      "header",
-      "bold",
-      "italic",
-      "underline",
-      "strike",
-      "blockquote",
-      "code-block",
-      "list",
-      "bullet",
-      "indent",
-      "link",
-      "image",
-      "align",
-    ];
+   const formats = [
+  "header",
+  "bold",
+  "italic",
+  "underline",
+  "strike",
+  "blockquote",
+  "code-block",
+  "list",
+  "indent",
+  "link",
+  "image",
+  "align",
+];
 
     return (
       <div className="relative w-full overflow-hidden rounded-md border border-gray-300 dark:border-gray-700">
