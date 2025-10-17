@@ -17,7 +17,7 @@ const ContactPage = () => {
     <>
       <Breadcrumb
         pageName="Services Page"
-        // description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. In varius eros eget sapien consectetur ultrices. Ut quis dapibus libero."
+        description="Explore the range of animation services we offer at Linar Studios."
       />
 
       <ServicesPageComp />

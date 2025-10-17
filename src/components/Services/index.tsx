@@ -3,6 +3,8 @@
 import { motion, easeOut } from "framer-motion";
 import { Instagram, Facebook, Youtube } from "lucide-react";
 
+
+
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
   visible: (i: number) => ({
@@ -123,7 +125,7 @@ const ServicesPageComp = () => {
               Contact Us
             </a>
             <a
-              href="mailto:info@linarstudios.com"
+              href="mailto:linar.cr8@gmail.com"
               className="px-6 py-3 bg-amber-700 font-semibold rounded-md shadow hover:bg-amber-800 transition"
             >
               Email Us
@@ -139,13 +141,13 @@ const ServicesPageComp = () => {
 
           {/* Socials */}
           <div className="flex justify-center gap-6 mt-8">
-            <a href="#" target="_blank" className="hover:opacity-80">
+            <a href="https://www.instagram.com/linarnimationtv?igsh=NmJza2RkOTRla3Fh&utm_source=qr" target="_blank" className="hover:opacity-80">
               <Instagram />
             </a>
             <a href="#" target="_blank" className="hover:opacity-80">
               <Facebook />
             </a>
-            <a href="#" target="_blank" className="hover:opacity-80">
+            <a href="https://www.youtube.com/@linarnimationtv" target="_blank" className="hover:opacity-80">
               <Youtube />
             </a>
           </div>

@@ -106,7 +106,7 @@ const Hero = () => {
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Link
                     href="/contact"
-                    className="rounded-md bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-emerald-700 shadow-md transition duration-300 ease-in-out hover:bg-gray-100"
+                    className="rounded-md bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-emerald-700 shadow-md transition duration-300 ease-in-out hover:bg-gray-100 my-[1rem] lg:my-0"
                   >
                     🤝 Work With Us
                   </Link>

@@ -3,6 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 
 const Footer = () => {
+
+      const navLinks = [
+  { title: "Home", link: "/" },
+  { title: "About Us", link: "/about" },
+  { title: "Services", link: "/services" },
+  { title: "Blog", link: "/blog" },
+  { title: "Watch", link: "/watch-now" },
+  { title: "Contact Us", link: "/contact" },
+];
+
   return (
     <footer className="relative z-10 pt-6 pb-6 bg-[var(--color-secondary-emerald)]">
       <div className="container">
@@ -41,13 +51,13 @@ const Footer = () => {
                 Links
               </h2>
               <ul>
-                {["Home", "About Us", "Services", "Blog", "Watch"].map((link) => (
-                  <li key={link}>
+                {navLinks.map(({ title, link }) => (
+                  <li key={title}>
                     <Link
-                      href={`/${link.toLowerCase().replace(/\s/g, "")}`}
+                      href={link}
                       className="mb-1 block text-sm text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
                     >
-                      {link}
+                      {title}
                     </Link>
                   </li>
                 ))}

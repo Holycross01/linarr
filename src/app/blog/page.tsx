@@ -13,8 +13,13 @@ const BlogPage = () => {
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
-
+  const [isClient, setIsClient] = useState(false);
   const loaderRef = useRef<HTMLDivElement | null>(null);
+
+  // ✅ Ensure consistent client render
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const fetchBlogs = useCallback(async () => {
     if (loading || !hasMore) return;
@@ -35,7 +40,7 @@ const BlogPage = () => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [page, hasMore, loading]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -44,7 +49,7 @@ const BlogPage = () => {
           setPage((prev) => prev + 1);
         }
       },
-      { threshold: 1 },
+      { threshold: 1 }
     );
 
     if (loaderRef.current) observer.observe(loaderRef.current);
@@ -57,14 +62,14 @@ const BlogPage = () => {
     fetchBlogs();
   }, [fetchBlogs, page]);
 
+  // 🚫 Avoid hydration mismatches
+  if (!isClient) return null;
+
   return (
     <>
       <Head>
-        <title>Blog Page | Free Next.js Template for Startup and SaaS</title>
-        <meta
-          name="description"
-          content="This is Blog Page for Startup Nextjs Template"
-        />
+        <title>Blog Page</title>
+        <meta name="description" content="This is Blog Page of Linar Studios" />
       </Head>
 
       <Breadcrumb
@@ -73,7 +78,8 @@ const BlogPage = () => {
       />
 
       <section className="pb-[120px]">
-        <div className="mx-auto grid w-11/12 grid-cols-3 gap-4">
+        {/* ✅ Responsive Blog Grid */}
+        <div className="mx-auto w-11/12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {blogs.map((blog, index) => (
             <motion.div
               key={blog.id}
@@ -86,24 +92,28 @@ const BlogPage = () => {
             </motion.div>
           ))}
         </div>
-        <div className="mx-auto grid w-11/12 grid-cols-3 gap-4">
-          {loading &&
-            Array.from({ length: 3 }).map((_, idx) => (
+
+        {/* ✅ Skeleton Loaders */}
+        {loading && (
+          <div className="mx-auto mt-8 w-11/12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            {Array.from({ length: 3 }).map((_, idx) => (
               <div key={idx} className="w-full animate-pulse">
                 <div className="mb-4 h-48 w-full rounded-md bg-gray-200" />
                 <div className="mb-2 h-6 w-3/4 rounded-md bg-gray-200" />
                 <div className="h-4 w-1/2 rounded-md bg-gray-200" />
               </div>
             ))}
-        </div>
+          </div>
+        )}
 
-        <div ref={loaderRef} className="mt-8 flex h-10 justify-center">
+        {/* ✅ Loader Indicator */}
+        <div ref={loaderRef} className="mt-10 flex h-10 items-center justify-center">
           {blogs.length === 0 && !loading && (
             <span className="text-gray-400">No blog posts yet</span>
           )}
 
           {blogs.length > 0 && hasMore && !loading && (
-            <span className="text-gray-500">Scroll to load more...</span>
+            <span className="text-gray-500 animate-pulse">Scroll to load more...</span>
           )}
 
           {blogs.length > 0 && !hasMore && (

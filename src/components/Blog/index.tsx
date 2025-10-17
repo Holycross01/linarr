@@ -3,8 +3,7 @@
 import SectionTitle from "../Common/SectionTitle";
 import SingleBlog from "./SingleBlog";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { easeOut } from "framer-motion";
+import { motion, easeOut } from "framer-motion";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useTheme } from "next-themes";
 import api from "@/lib/api";
@@ -38,9 +37,8 @@ const Blog = ({ limit = 6 }: BlogProps) => {
     } finally {
       setLoading(false);
     }
-  }, [limit]); // Removed 'loading' from dependencies to prevent infinite loop
+  }, [limit]);
 
-  // Variants
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -67,17 +65,14 @@ const Blog = ({ limit = 6 }: BlogProps) => {
     },
   };
 
-  // Ensure theme is known before rendering UI
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Reset fetch flag when limit changes
   useEffect(() => {
     hasFetched.current = false;
   }, [limit]);
 
-  // Fetch blogs when component mounts
   useEffect(() => {
     if (mounted && !hasFetched.current) {
       fetchBlogs();
@@ -85,7 +80,6 @@ const Blog = ({ limit = 6 }: BlogProps) => {
   }, [mounted, fetchBlogs]);
 
   if (!mounted) {
-    // Render a fallback (SSR-safe, same both sides)
     return (
       <section id="blog" className="py-16 md:py-20 lg:py-28">
         <div className="container">Loading...</div>
@@ -100,7 +94,9 @@ const Blog = ({ limit = 6 }: BlogProps) => {
     >
       <div className="container">
         <div
-          className={`border-t ${theme === "light" ? "!border-[#D4AF37]" : "!border-[#f0f0f0]"} pt-8 dark:border-white/10`}
+          className={`border-t ${
+            theme === "light" ? "!border-[#D4AF37]" : "!border-[#f0f0f0]"
+          } pt-8 dark:border-white/10`}
         >
           <motion.div
             variants={containerVariants}
@@ -108,6 +104,7 @@ const Blog = ({ limit = 6 }: BlogProps) => {
             whileInView="visible"
             viewport={{ once: true }}
           >
+            {/* Section Title */}
             <motion.div variants={itemVariants}>
               <SectionTitle
                 title="Our Latest Blogs"
@@ -116,14 +113,15 @@ const Blog = ({ limit = 6 }: BlogProps) => {
               />
             </motion.div>
 
-            {/* Blog Grid */}
+            {/* Blog Grid (Fully Responsive) */}
             <motion.div
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 md:gap-x-6 lg:gap-x-8 xl:grid-cols-3"
+              className="grid grid-cols-1 gap-y-8 gap-x-4 sm:gap-x-6 lg:grid-cols-2 xl:grid-cols-3"
             >
+              {/* Loading Skeleton */}
               {loading &&
                 Array.from({ length: limit }).map((_, idx) => (
                   <motion.div
@@ -137,6 +135,7 @@ const Blog = ({ limit = 6 }: BlogProps) => {
                   </motion.div>
                 ))}
 
+              {/* Actual Blog Cards */}
               {!loading &&
                 blogs.map((blog, index) => (
                   <motion.div
@@ -153,6 +152,7 @@ const Blog = ({ limit = 6 }: BlogProps) => {
                   </motion.div>
                 ))}
 
+              {/* No Blogs Fallback */}
               {!loading && blogs.length === 0 && (
                 <motion.div
                   variants={itemVariants}
@@ -171,13 +171,10 @@ const Blog = ({ limit = 6 }: BlogProps) => {
               viewport={{ once: true }}
               className="mt-12 flex justify-center"
             >
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Link
                   href="/blog"
-                  className="hover:bg-opacity-90 inline-block rounded-md bg-[var(--color-accent)] px-6 py-3 font-medium text-white transition"
+                  className="inline-block rounded-md bg-[var(--color-accent)] px-6 py-3 font-medium text-white transition hover:bg-opacity-90"
                 >
                   View More
                 </Link>
